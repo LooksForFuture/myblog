@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Constructing natural numbers within ZFC, satisfying the Peano axioms and based on von Neumann's construction of natural numbers.">
+    <link rel="stylesheet" href="/css/vendor/pico.classless.blue.min.css">
+    <link rel="stylesheet" href="/css/site.css">
+    <title>Constructing natural numbers within ZFC — My Name</title>
+</head>
+<body>
+    <header>
+      <nav>
+        <a href="/"><strong>My Name</strong></a>
+      </nav>
+    </header>
+    <main>
+        <article>
+            <header class="article-header">
+                <h1>Constructing natural numbers within ZFC</h1>
+                <p class="article-description">
+                    This is my very first post in a series about reconstruction of mathematics
+                    from first principles (no, not another Principia Mathematica). I write this
+                    post as a student, for students.
+                    This article was inspired by the construction presented in
+                    <a href="#ref-fundamentals-of-mathematics">
+                        Bernd S. W. Schröder's book.
+                    </a>
+                    Some explanations and proofs have been reorganized and expanded to
+                    address points that I personally found difficult when first
+                    studying the subject, while not being verbose.
+                    I will use von Neumann's set-theoretic natural numbers, and try to
+                    prove how they adhere to Peano axioms.
+                </p>
+                <p class="article-dates">
+                    Published
+                    <time datetime="2026-12-13">
+                        December 13, 2026
+                    </time>
+                </p>
+            </header>
+
+            <p>
+                We usually take natural numbers for granted. But, one can't deny how
+                fascinating it is to reconstruct them using only a handful of
+                simple assumptions. Our fundamental toolbox is ZFC set theory.
+                Some familiarity with ZFC is helpful, but one can still follow this post if you
+                have only studied naive set theory. We are going to introduce Peano
+                axioms, but don't dive very deep into them. You may find the last sections
+                a bit easier by knowing mathematical induction. Yet again, it's not mandatory.
+            </p>
+
+            <div role="navigation" aria-label="Table of contents">
+                <h2>Contents</h2>
+                <ol>
+                    <li><a href="#sec-axioms-used">Axioms used in this construction</a></li>
+                    <li><a href="#sec-peano-axioms">Peano axioms</a></li>
+                    <li><a href="#sec-intuition">Intuition</a></li>
+                    <li><a href="#sec-construction">Construction</a></li>
+                    <li><a href="#sec-proof">Proof</a></li>
+                    <li><a href="#sec-conclusion">Conclusion</a></li>
+                    <li><a href="#sec-references">References</a></li>
+                    <li><a href="#sec-notes">Notes</a></li>
+                </ol>
+            </div>
+
+            <section aria-labelledby="sec-axioms-used">
+                <h2 id="sec-axioms-used">Axioms used in this construction</h2>
+                <p>
+                    ZFC (Zermelo–Fraenkel set theory with the Axiom of Choice) is one of the axiomatic theories of sets. It contains
+                    axioms that help us avoid ambiguity in our proofs. It's going to be
+                    used as our very first building blocks. Not all the axioms are going to be used
+                    here. However, we'll use the axiom of infinity. So, finitists need to tolerate us
+                    a bit :D We will also use proof by contradiction, much to intuitionists' delight.
+                </p>
+
+                <aside class="note"><p>I'm going to explain the ZFC axioms which we are going to use.
+                    If you are familiar with them already, you can safely skip
+                    this section.</p></aside>
+
+                <ol>
+                    <li>
+                        <h3>Axiom of extensionality</h3>
+                        <p>Two sets are identical iff they have the same elements.</p>
+                    </li>
+                    <li>
+                        <h3>Axiom schema of specification</h3>
+                        <p>
+                            The set-builder notation which we have used since school
+                            <math>
+                                <mrow>
+                                    <mo>{</mo><mi>x</mi><mo>&VerticalBar;</mo><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo>
+                                </mrow>
+                            </math>
+                            can cause
+                            <a href="https://en.wikipedia.org/wiki/Russell%27s_paradox">Russell's paradox</a>.
+                            That's why we need to restrict our set-builder notation to a
+                            subset-building one which only lets us use this notation as a filter
+                            on an already existing set. So, it would be
+                            <math>
+                                <mrow>
+                                    <mo>{</mo>
+                                    <mi>x</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>A</mi>
+                                    <mo>:</mo>
+                                    <mi>p</mi>
+                                    <mo>(</mo>
+                                    <mi>x</mi>
+                                    <mo>)</mo>
+                                    <mo>}</mo>
+                                </mrow>
+                            </math>
+                            with <math><mi>A</mi></math> being an already existing set.
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Axiom of union</h3>
+                        <p>
+                            The axiom guarantees that your good old union of sets exists.
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Axiom of power set</h3>
+                        <p>
+                            For any set
+                            <math>
+                                <mrow>
+                                    <mi>x</mi>
+                                    <mo>:</mo>
+                                    <mi>&Exists;</mi>
+                                    <mi>&Pscr;</mi>
+                                    <mo>(</mo>
+                                    <mi>x</mi>
+                                    <mo>)</mo>
+                                    <mo>;</mo>
+                                    <mi>&forall;</mi>
+                                    <mi>y</mi>
+                                    <mo>(</mo>
+                                    <mi>y</mi>
+                                    <mo>&subseteq;</mo>
+                                    <mi>x</mi>
+                                    <mo>&iff;</mo>
+                                    <mi>y</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>&Pscr;</mi>
+                                    <mo>(</mo>
+                                    <mi>x</mi>
+                                    <mo>)</mo>
+                                    <mo>)</mo>
+                                </mrow>
+                            </math>
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Axiom of pairing</h3>
+                        <p>
+                            If x and y are sets, then there exists a set containing both x and y
+                            as elements
+                            <math><mrow>
+                                <mo>(</mo>
+                                <mi>z</mi>
+                                <mo>=</mo>
+                                <mo>{</mo>
+                                <mi>x</mi>
+                                <mo>,</mo>
+                                <mi>y</mi>
+                                <mo>}</mo>
+                                <mo>)</mo>
+                            </mrow></math>
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Axiom of infinity</h3>
+                        <p>
+                            We first introduce inductive sets. The set
+                            <math><mrow><mi>I</mi></mrow></math>
+                            is called inductive if
+                            <sup>
+                                <a href="#note-2"
+                                id="note-ref-2"
+                                aria-label="Footnote 2">2</a>
+                            </sup>:
+                        </p>
+                        <div class="math-container"><math display="block"><mrow>
+                            <mi>&emptyset;</mi>
+                            <mo>&isin;</mo>
+                            <mi>I</mi>
+                            <mo>&and;</mo>
+                            <mo>&forall;</mo>
+                            <mi>n</mi>
+                            <mo>&isin;</mo>
+                            <mi>I</mi>
+                            <mo>;</mo>
+                            <mi>n</mi>
+                            <mo>&cup;</mo>
+                            <mo>{</mo>
+                            <mi>n</mi>
+                            <mo>}</mo>
+                            <mo>&isin;</mo>
+                            <mi>I</mi>
+                        </mrow></math></div>
+                        <b>Axiom of infinity</b> There exists an inductive set.
+                    </li>
+                </ol>
+            </section>
+
+            <section aria-labelledby="sec-peano-axioms">
+                <h2 id="sec-peano-axioms">Peano axioms</h2>
+                <p>
+                    Now we define the characteristics of what we are about to construct.
+                    In the beginning, I said that we want our set to satisfy the Peano axioms.
+                </p>
+
+                <ol>
+                    <li>
+                        <p>There is a distinguished element of &naturals;, denoted by 0.
+                            <sup>
+                                <a href="#note-1"
+                                id="note-ref-1"
+                                aria-label="Footnote 1">1</a>
+                            </sup>
+                        </p>
+                    </li>
+                    <li>
+                        <math><mrow>
+                            <mi>S</mi>
+                            <mo>:</mo>
+                            <mi>&naturals;</mi>
+                            <mo>&rarr;</mo>
+                            <mi>&naturals;</mi>
+                        </mrow></math>
+                        with
+                        <math><mrow>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mi>n</mi>
+                            <mo>)</mo>
+                        </mrow></math>
+                        being called the successor of
+                        <math><mrow><mi>n</mi></mrow></math>.
+                        We also denote the successor as
+                        <math><mrow>
+                            <mi>n</mi>
+                            <mo>&prime;</mo>
+                        </mrow></math>
+                        throughout our proof.
+                        <math><mrow>
+                            <mo>(</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mi>n</mi>
+                            <mo>)</mo>
+                            <mo>=</mo>
+                            <mi>n</mi>
+                            <mo>&prime;</mo>
+                            <mo>)</mo>
+                        </mrow></math>
+                    </li>
+                    <li>
+                        The element 0 is not the successor of any natural number
+                    </li>
+                    <li><p>
+                        If <math><mrow>
+                            <mi>M</mi>
+                            <mo>&subseteq;</mo>
+                            <mi>&naturals;</mi>
+                        </mrow></math>
+                        is such that
+                        <math><mrow>
+                            <mn>0</mn>
+                            <mo>&isin;</mo>
+                            <mn>M</mn>
+                            <mo>&and;</mo>
+                            <mo>(</mo>
+                            <mo>&forall;</mo>
+                            <mi>n</mi>
+                            <mo>&isin;</mo>
+                            <mi>M</mi>
+                            <mo>;</mo>
+                            <mi>n</mi>
+                            <mo>&prime;</mo>
+                            <mo>&isin;</mo>
+                            <mi>M</mi>
+                            <mo>)</mo>
+                        </mrow></math>
+                        then <math><mrow>
+                            <mi>M</mi>
+                            <mo>=</mo>
+                            <mi>&naturals;</mi>
+                        </mrow></math>.
+                        This is called the <b>Principle of Induction</b>.
+                    </p></li>
+                    <li>
+                        <math><mrow>
+                            <mi>n</mi>
+                            <mo>&prime;</mo>
+                            <mo>=</mo>
+                            <mi>m</mi>
+                            <mo>&prime;</mo>
+                            <mo>&iff;</mo>
+                            <mi>n</mi>
+                            <mo>=</mo>
+                            <mi>m</mi>
+                        </mrow></math>
+                    </li>
+                </ol>
+                <p>
+                    The Peano axioms describe the basic structure and properties that we
+                    expect the natural numbers to have.
+                </p>
+
+                <p>
+                    The fourth axiom (<b>Principle of Induction</b>) may seem a bit strange.
+                    The basic idea behind it, is that there are no natural numbers beyond those
+                    that can be reached from zero by repeatedly applying the successor function.
+                    In other words, there cannot be a proper subset of the natural numbers that
+                    contains zero and is closed under the successor operation. You may also think why it's
+                    different from what you are used to in your proofs. The point is that we
+                    still have not defined some of the operations (such as +), so we have to use
+                    it this way.
+                </p>
+
+                <p>
+                    The fifth axiom states that the successor function is injective. Peano
+                    introduced a function
+                    <math><mrow>
+                        <mi>S</mi>
+                        <mo>(</mo>
+                        <mi>n</mi>
+                        <mo>)</mo>
+                    </mrow></math> called the <b>successor function</b>. By proving its injectivity,
+                    we show that no two natural numbers have the same successor, unless they are
+                    actually the same number. You can read more about the successor function
+                    <a href="https://en.wikipedia.org/wiki/Successor_function">here</a>.
+                </p>
+            </section>
+
+            <section aria-labelledby="sec-intuition">
+                <h2 id="sec-intuition">Intuition</h2>
+                <p>
+                    The idea behind Peano's work is a recursive formulation of counting.
+                </p>
+                <ul>
+                    <li>
+                        <math><mrow>
+                            <mn>1</mn>
+                            <mo>=</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mn>0</mn>
+                            <mo>)</mo>
+                        </mrow></math>
+                    </li>
+                    <li>
+                        <math><mrow>
+                            <mn>2</mn>
+                            <mo>=</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mn>1</mn>
+                            <mo>)</mo>
+                            <mo>=</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mn>0</mn>
+                            <mo>)</mo>
+                            <mo>)</mo>
+                        </mrow></math>
+                    </li>
+                    <li>
+                        <math><mrow>
+                            <mn>3</mn>
+                            <mo>=</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mn>2</mn>
+                            <mo>)</mo>
+                            <mo>=</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mn>1</mn>
+                            <mo>)</mo>
+                            <mo>)</mo>
+                            <mo>=</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mi>S</mi>
+                            <mo>(</mo>
+                            <mn>0</mn>
+                            <mo>)</mo>
+                            <mo>)</mo>
+                            <mo>)</mo>
+                        </mrow></math>
+                    </li>
+                    <li>...</li>
+                </ul>
+                <p>
+                    As you see, by repeated application of the <b>successor function</b>, we can
+                    generate all the natural numbers from a base number (0 in our case).
+
+                    Now, let's see how von Neumann made his numbers.
+                </p>
+                <div class="math-container"><math display="block"><mrow>
+                    <mn>0</mn>
+                    <mo>=</mo>
+                    <mi>&emptyset;</mi>
+                    <mo>,</mo>
+                    <mn>1</mn>
+                    <mo>=</mo>
+                    <mo>{</mo>
+                    <mn>0</mn>
+                    <mo>}</mo>
+                    <mo>=</mo>
+                    <mo>{</mo>
+                    <mi>&emptyset;</mi>
+                    <mo>}</mo>
+                    <mo>,</mo>
+                    <mn>2</mn>
+                    <mo>=</mo>
+                    <mo>{</mo>
+                    <mn>0</mn>
+                    <mo>,</mo>
+                    <mn>1</mn>
+                    <mo>}</mo>
+                    <mo>=</mo>
+                    <mo>{</mo>
+                    <mi>&emptyset;</mi>
+                    <mo>,</mo>
+                    <mo>{</mo>
+                    <mi>&emptyset;</mi>
+                    <mo>}</mo>
+                    <mo>}</mo>
+                    <mo>,</mo>
+                    <mn>3</mn>
+                    <mo>=</mo>
+                    <mo>{</mo>
+                    <mn>0</mn>
+                    <mo>,</mo>
+                    <mn>1</mn>
+                    <mo>,</mo>
+                    <mn>2</mn>
+                    <mo>}</mo>
+                    <mo>=</mo>
+                    <mo>{</mo>
+                    <mi>&emptyset;</mi>
+                    <mo>,</mo>
+                    <mo>{</mo>
+                    <mi>&emptyset;</mi>
+                    <mo>}</mo>
+                    <mo>,</mo>
+                    <mo>{</mo>
+                    <mi>&emptyset;</mi>
+                    <mo>,</mo>
+                    <mo>{</mo>
+                    <mi>&emptyset;</mi>
+                    <mo>}</mo>
+                    <mo>}</mo>
+                    <mo>}</mo>
+                    <mo>,</mo>
+                    <mtext>...</mtext>
+                </mrow></math></div>
+                As you can see, every natural number is both an element of and a subset of
+                its successor. We need to prove a part of this feature later.
+            </section>
+
+            <section aria-labelledby="sec-construction">
+                <h2 id="sec-construction">Construction</h2>
+                <p>
+                    First, we denote the successor of any
+                    <math><mrow><mi>n</mi></mrow></math> as
+                    <math><mrow>
+                        <mi>n</mi>
+                        <mo>&prime;</mo>
+                        <mo>=</mo>
+                        <mi>n</mi>
+                        <mo>&cup;</mo>
+                        <mo>{</mo>
+                        <mi>n</mi>
+                        <mo>}</mo>
+                    </mrow></math>.
+                    Then, we define the set
+                    <math><mrow>
+                        <mi>C</mi>
+                        <mo>&subseteq;</mo>
+                        <mi>I</mi>
+                        <mtext>(axiom of infinity)</mtext>
+                    </mrow></math>
+                    for which
+                    <math><mrow>
+                        <mn>0</mn>
+                        <mo>=</mo>
+                        <mi>&emptyset;</mi>
+                        <mo>&isin;</mo>
+                        <mi>C</mi>
+                        <mo>&and;</mo>
+                        <mo>(</mo>
+                        <mo>&forall;</mo>
+                        <mi>n</mi>
+                        <mo>&isin;</mo>
+                        <mi>C</mi>
+                        <mo>;</mo>
+                        <mi>n</mi>
+                        <mo>&prime;</mo>
+                        <mo>&isin;</mo>
+                        <mi>C</mi>
+                        <mo>)</mo>
+                    </mrow></math>.
+                    Let's call such a subset an <b>inductive subset</b>. You may be asking "Isn't
+                    <math><mrow>
+                        <mi>C</mi>
+                        <mo>=</mo>
+                        <mi>I</mi>
+                        <mtext>(the inductive set)</mtext>
+                    </mrow></math>?" Well, not necessarily. The point is that
+                    <math><mrow>
+                        <mi>I</mi>
+                        <mtext>(based on the axiom of infinity)</mtext>
+                    </mrow></math>
+                    was not restricted to contain only these elements. And since
+                    <math><mrow>
+                        <mi>C</mi>
+                        <mo>&subseteq;</mo>
+                        <mi>I</mi>
+                    </mrow></math>, some unnecessary elements may leak into
+                    <math><mrow><mi>C</mi></mrow></math>. So, how do we make a set with only these
+                    elements? By definition,
+                    <math><mrow>
+                        <mi>C</mi>
+                        <mo>&subseteq;</mo>
+                        <mi>I</mi>
+                        <mo>&rArr;</mo>
+                        <mi>C</mi>
+                        <mo>&isin;</mo>
+                        <mi>&Pscr;</mi>
+                        <mo>(</mo>
+                        <mi>I</mi>
+                        <mo>)</mo>
+                    </mrow></math>.
+                    Thus, we can construct the set
+                    <math><mrow>
+                        <mi>C</mi>
+                        <mo>&prime;</mo>
+                        <mo>=</mo>
+                        <mo>{</mo>
+                        <mi>C</mi>
+                        <mo>&isin;</mo>
+                        <mi>&Pscr;</mi>
+                        <mo>(</mo>
+                        <mi>I</mi>
+                        <mo>)</mo>
+                        <mo>:</mo>
+                        <mtext>rules of inductive subset</mtext>
+                        <mo>}</mo>
+                    </mrow></math>.
+                    Every inductive subset of <math><mrow><mi>I</mi></mrow></math>
+                    is an element of
+                    <math><mrow>
+                        <mi>&Pscr;</mi>
+                        <mo>(</mo>
+                        <mi>I</mi>
+                        <mo>)</mo>
+                    </mrow></math>
+                    its power set. It means that we can pick some stuff
+                    from it using axiom scheme of specification. Therefore,
+                    <math><mrow>
+                        <mi>C</mi>
+                        <mo>&prime;</mo>
+                    </mrow></math> exists as a set.
+                    Since the axiom of infinity guarantees the existence of an inductive set,
+                    we are sure that
+                    <math><mrow>
+                        <mi>I</mi>
+                        <mo>&subseteq;</mo>
+                        <mi>I</mi>
+                        <mo>&and;</mo>
+                        <mn>0</mn>
+                        <mo>&isin;</mo>
+                        <mi>I</mi>
+                        <mo>&and;</mo>
+                        <mo>&forall;</mo>
+                        <mi>n</mi>
+                        <mo>&isin;</mo>
+                        <mi>I</mi>
+                        <mo>;</mo>
+                        <mi>n</mi>
+                        <mo>&prime;</mo>
+                        <mo>&isin;</mo>
+                        <mi>I</mi>
+                        <mo>&rArr;</mo>
+                        <mi>I</mi>
+                        <mo>&isin;</mo>
+                        <mi>C</mi>
+                        <mo>&prime;</mo>
+                    </mrow></math> which makes
+                    <math><mrow><mi>C</mi><mo>&prime;</mo></mrow></math>
+                    non empty. Now,
+                    <math><mrow>
+                        <mi>C</mi>
+                        <mo>&prime;</mo>
+                    </mrow></math> is the family of all the sets with our desired elements.
+                    Finally,
+                    <math><mrow>
+                        <mi>&naturals;</mi>
+                        <mo>=</mo>
+                        <mo>&Intersection;</mo>
+                        <mi>C</mi>
+                        <mo>&prime;</mo>
+                    </mrow></math>.<br>
+                    
+                    <i>Since every member of
+                    <math><mrow>
+                        <mi>C</mi>
+                        <mo>&prime;</mo>
+                    </mrow></math> is a subset of <math><mrow><mi>I</mi></mrow></math>,
+                    we can use the axiom schema of specification to construct their
+                    intersection as a subset of <math><mrow><mi>I</mi></mrow></math>.</i>
+
+                    Congratulations. The set of naturals was just constructed. You may be
+                    wondering why we defined it as the intersection of a family of sets.
+                    The reason is that by using intersection over a family of sets, we just keep the
+                    desired common elements and leave other elements out. So, we found the
+                    smallest set that satisfies the desired properties.
+                    <i>
+                        There can be larger inductive sets, but they don't necessarily
+                        satisfy the induction principle. This is precisely why we construct
+                        the smallest inductive set.
+                    </i>
+                    Now, we need to prove the Peano axioms for our construction.
+                </p>
+            </section>
+
+            <section aria-labelledby="sec-proof">
+                <h2 id="sec-proof">Proof</h2>
+                <ol>
+                    <li><p>
+                        Based on the rules of the <b>inductive subset</b>, 0 is in
+                        the inductive subsets. And because of the intersection, is in &naturals;.
+                    </p></li>
+                    <li>
+                        <div class="math-container">
+                            <math display="block"><mrow>
+                                <mo>&forall;</mo>
+                                <mi>n</mi>
+                                <mo>&isin;</mo>
+                                <mi>&naturals;</mi>
+                                <mo>;</mo>
+                                <mo>[</mo>
+                                <mi>n</mi>
+                                <mo>&isin;</mo>
+                                <mo>&Intersection;</mo>
+                                <mi>C</mi>
+                                <mo>&prime;</mo>
+                                <mo>&rArr;</mo>
+                                <mo>&forall;</mo>
+                                <mi>C</mi>
+                                <mo>&isin;</mo>
+                                <mi>C</mi>
+                                <mo>&prime;</mo>
+                                <mo>;</mo>
+                                <mo>(</mo>
+                                <mi>n</mi>
+                                <mo>&isin;</mo>
+                                <mi>C</mi>
+                                <mo>&Implies;</mo>
+                                <mi>n</mi>
+                                <mo>&prime;</mo>
+                                <mo>&isin;</mo>
+                                <mi>C</mi>
+                                <mo>)</mo>
+                                <mo>&Implies;</mo>
+                                <mi>n</mi>
+                                <mo>&prime;</mo>
+                                <mo>&isin;</mo>
+                                <mo>&Intersection;</mo>
+                                <mi>C</mi>
+                                <mo>&prime;</mo>
+                                <mo>]</mo>
+                                <mo>&Implies;</mo>
+                                <mi>n</mi>
+                                <mo>&prime;</mo>
+                                <mo>&isin;</mo>
+                                <mi>&naturals;</mi>
+                            </mrow></math>
+                        </div>
+                    </li>
+                    <li>
+                        <p>
+                            We need to prove that 0 is not the successor of any natural number.
+                            Let's assume for the sake of contradiction that there is a natural
+                            number <math><mrow><mi>n</mi></mrow></math>
+                            which 0 is the successor of. Therefore,
+                            <math><mrow>
+                                <mi>n</mi>
+                                <mo>&cup;</mo>
+                                <mo>{</mo>
+                                <mi>n</mi>
+                                <mo>}</mo>
+                                <mo>=</mo>
+                                <mn>0</mn>
+                            </mrow></math>.
+                            But, notice that
+                            <math><mrow>
+                                <mi>n</mi>
+                                <mo>&isin;</mo>
+                                <mo>{</mo>
+                                <mi>n</mi>
+                                <mo>}</mo>
+                                <mo>&Implies;</mo>
+                                <mi>n</mi>
+                                <mo>&isin;</mo>
+                                <mi>n</mi>
+                                <mo>&cup;</mo>
+                                <mo>{</mo>
+                                <mi>n</mi>
+                                <mo>}</mo>
+                            </mrow></math> which means that it is nonempty and contradicting the
+                            fact that
+                            <math><mrow>
+                                <mi>n</mi>
+                                <mo>&cup;</mo>
+                                <mo>{</mo>
+                                <mi>n</mi>
+                                <mo>}</mo>
+                                <mo>=</mo>
+                                <mi>&emptyset;</mi>
+                                <mo>=</mo>
+                                <mn>0</mn>
+                            </mrow></math>. So, 0 isn't the successor of any natural number.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Suppose that
+                        </p>
+                            <div class="math-container"><math display="block"><mrow>
+                                <mi>M</mi>
+                                <mo>&subseteq;</mo>
+                                <mi>&naturals;</mi>
+                                <mo>&and;</mo>
+                                <mn>0</mn>
+                                <mo>&isin;</mo>
+                                <mi>M</mi>
+                                <mo>&and;</mo>
+                                <mo>&forall;</mo>
+                                <mi>n</mi>
+                                <mo>&isin;</mo>
+                                <mi>M</mi>
+                                <mo>:</mo>
+                                <mi>n</mi>
+                                <mo>&prime;</mo>
+                                <mo>&isin;</mo>
+                                <mi>M</mi>
+                            </mrow></math></div>
+                        <p>
+                            As you see, our subset has all the characteristics of an inductive subset.
+                            So, <math><mrow><mi>M</mi></mrow></math> is an inductive subset of
+                            <math><mrow><mi>I</mi></mrow></math>. Therefore,
+                        </p>
+                        <div class="math-container"><math display="block"><mrow>
+                            <mi>M</mi>
+                            <mo>&isin;</mo>
+                            <mi>C</mi>
+                            <mo>&prime;</mo>
+                            <mo>&Implies;</mo>
+                            <mi>&naturals;</mi>
+                            <mo>&subseteq;</mo>
+                            <mi>M</mi>
+                            <mo>&Implies;</mo>
+                            <mi>M</mi>
+                            <mo>=</mo>
+                            <mi>&naturals;</mi>
+                        </mrow></math></div>
+                        <p>
+                            We have proved the <b>Principle of Induction</b>
+                            for our set of naturals. It's going to be handy in the next proof.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            For proving the injectivity of the successor function,
+                            we would first use the induction principle to prove
+                        </p>
+                        <div class="math-container"><math display="block"><mrow>
+                            <mi>A</mi>
+                            <mo>=</mo>
+                            <mo>{</mo>
+                            <mi>n</mi>
+                            <mo>&isin;</mo>
+                            <mi>&naturals;</mi>
+                            <mo>:</mo>
+                            <mo>[</mo>
+                            <mo>&forall;</mo>
+                            <mi>m</mi>
+                            <mo>&isin;</mo>
+                            <mi>n</mi>
+                            <mo>;</mo>
+                            <mi>m</mi>
+                            <mo>&subseteq;</mo>
+                            <mi>n</mi>
+                            <mo>]</mo>
+                            <mo>}</mo>
+                            <mo>=</mo>
+                            <mi>&naturals;</mi>
+                        </mrow></math></div>
+                        <p>
+                            We are going to use the induction principle.
+                        </p>
+                        <ol>
+                            <li>
+                                <p>
+                                    First, we need to prove that the base number is in
+                                    <math><mrow><mi>A</mi></mrow></math>. Since
+                                    <math><mrow>
+                                        <mn>0</mn>
+                                        <mo>=</mo>
+                                        <mi>&emptyset;</mi>
+                                    </mrow></math>, it has no elements and the condition evaluates
+                                    to true. Thus, it's already in
+                                    <math><mrow><mi>A</mi></mrow></math>.
+                                </p>
+                            </li>
+                            <li>
+                                <p>
+                                    Now, we need to prove that if
+                                    <math><mrow>
+                                        <mi>n</mi>
+                                        <mo>&isin;</mo>
+                                        <mi>A</mi>
+                                    </mrow></math>, then
+                                    <math><mrow>
+                                        <mi>n</mi>
+                                        <mo>&prime;</mo>
+                                        <mo>&isin;</mo>
+                                        <mi>A</mi>
+                                    </mrow></math> (We already know that
+                                    <math><mrow>
+                                        <mi>n</mi>
+                                        <mo>&prime;</mo>
+                                        <mi>&naturals;</mi>
+                                    </mrow></math>
+                                    but, we also need to prove that it's
+                                    in our subset too).<br>
+                                </p>
+                                Let
+                                <math><mrow>
+                                    <mi>n</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>A</mi>
+                                </mrow></math> and take any
+                                <math><mrow>
+                                    <mi>m</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>n</mi>
+                                    <mo>&prime;</mo>
+                                </mrow></math>:
+                                <div class="math-container"><math display="block"><mrow>
+                                    <mi>n</mi>
+                                    <mo>&prime;</mo>
+                                    <mo>=</mo>
+                                    <mi>n</mi>
+                                    <mo>&cup;</mo>
+                                    <mo>{</mo>
+                                    <mi>n</mi>
+                                    <mo>}</mo>
+                                    <mo>&rArr;</mo>
+                                    <mo>&forall;</mo>
+                                    <mi>m</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>n</mi>
+                                    <mo>&prime;</mo>
+                                    <mo>;</mo>
+                                    <mi>m</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>n</mi>
+                                    <mo>&cup;</mo>
+                                    <mo>{</mo>
+                                    <mi>n</mi>
+                                    <mo>}</mo>
+                                    <mo>&rArr;</mo>
+                                    <mi>m</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>n</mi>
+                                    <mo>&or;</mo>
+                                    <mo>(</mo>
+                                    <mi>m</mi>
+                                    <mo>&isin;</mo>
+                                    <mo>{</mo>
+                                    <mi>n</mi>
+                                    <mo>}</mo>
+                                    <mo>&rArr;</mo>
+                                    <mi>m</mi>
+                                    <mo>=</mo>
+                                    <mi>n</mi>
+                                    <mo>)</mo>
+                                </mrow></math></div>
+                                In both cases:
+                                <div class="math-container"><math display="block"><mrow>
+                                    <mo>[</mo>
+                                    <mo>(</mo>
+                                    <mi>m</mi>
+                                    <mo>=</mo>
+                                    <mi>n</mi>
+                                    <mo>&rArr;</mo>
+                                    <mi>n</mi>
+                                    <mo>&subseteq;</mo>
+                                    <mo>(</mo>
+                                    <mi>n</mi>
+                                    <mo>&cup;</mo>
+                                    <mo>{</mo>
+                                    <mi>n</mi>
+                                    <mo>}</mo>
+                                    <mo>)</mo>
+                                    <mo>&rArr;</mo>
+                                    <mi>m</mi>
+                                    <mo>&subseteq;</mo>
+                                    <mi>n</mi>
+                                    <mo>&prime;</mo>
+                                    <mo>)</mo>
+                                    <mo>&and;</mo>
+                                    <mo>(</mo>
+                                    <mi>m</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>n</mi>
+                                    <mo>&rArr;</mo>
+                                    <mi>m</mi>
+                                    <mo>&subseteq;</mo>
+                                    <mi>n</mi>
+                                    <mo>(</mo>
+                                    <mtext>by definition</mtext>
+                                    <mo>)</mo>
+                                    <mo>&and;</mo>
+                                    <mi>n</mi>
+                                    <mo>&subseteq;</mo>
+                                    <mi>n</mi>
+                                    <mo>&prime;</mo>
+                                    <mo>&rArr;</mo>
+                                    <mi>m</mi>
+                                    <mo>&subseteq;</mo>
+                                    <mi>n</mi>
+                                    <mo>&prime;</mo>
+                                    <mo>)</mo>
+                                    <mo>]</mo>
+                                    <mo>&rArr;</mo>
+                                    <mi>n</mi>
+                                    <mo>&prime;</mo>
+                                    <mo>&isin;</mo>
+                                    <mi>A</mi>
+                                </mrow></math></div><br>
+                                <p>
+                                    We satisfied the principle of induction. Thus,
+                                </p>
+                                <div class="math-container"><math display="block"><mrow>
+                                    <mi>A</mi>
+                                    <mo>=</mo>
+                                    <mi>&naturals;</mi>
+                                    <mo>&rArr;</mo>
+                                    <mo>&forall;</mo>
+                                    <mi>m</mi>
+                                    <mo>,</mo>
+                                    <mi>n</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>&naturals;</mi>
+                                    <mo>;</mo>
+                                    <mi>m</mi>
+                                    <mo>&isin;</mo>
+                                    <mi>n</mi>
+                                    <mo>&rArr;</mo>
+                                    <mi>m</mi>
+                                    <mo>&subseteq;</mo>
+                                    <mi>n</mi>
+                                </mrow></math></div>
+                            </li>
+                        </ol>
+                        Now, we get to use this feature in our proof.
+                        <div class="math-container"><math display="block"><mrow>
+                            <mo>&forall;</mo>
+                            <mi>m</mi>
+                            <mo>,</mo>
+                            <mi>n</mi>
+                            <mo>&isin;</mo>
+                            <mi>&naturals;</mi>
+                            <mo>;</mo>
+                            <mi>m</mi>
+                            <mo>&prime;</mo>
+                            <mo>=</mo>
+                            <mi>n</mi>
+                            <mo>&prime;</mo>
+                            <mo>&rArr;</mo>
+                            <mi>m</mi>
+                            <mo>&cup;</mo>
+                            <mo>{</mo>
+                            <mi>m</mi>
+                            <mo>}</mo>
+                            <mo>=</mo>
+                            <mi>n</mi>
+                            <mo>&cup;</mo>
+                            <mo>{</mo>
+                            <mi>n</mi>
+                            <mo>}</mo>
+                        </mrow></math></div><br>
+                        Suppose
+                        <math><mrow>
+                            <mi>m</mi>
+                            <mo>&NotEqual;</mo>
+                            <mi>n</mi>
+                        </mrow></math>
+                        for the sake of contradiction:
+                        <div class="math-container"><math display="block"><mrow>
+                            <mi>m</mi>
+                            <mo>&NotEqual;</mo>
+                            <mi>n</mi>
+                            <mo>&rArr;</mo>
+                            <mo>{</mo>
+                            <mi>m</mi>
+                            <mo>}</mo>
+                            <mo>&NotEqual;</mo>
+                            <mo>{</mo>
+                            <mi>n</mi>
+                            <mo>}</mo>
+                        </mrow></math></div>
+                        We will prove for
+                        <math><mrow><mi>m</mi></mrow></math>; the argument for
+                        <math><mrow><mi>n</mi></mrow></math> is symmetric:
+                        <div class="math-container"><math display="block"><mrow>
+                            <mi>m</mi>
+                            <mo>&prime;</mo>
+                            <mo>=</mo>
+                            <mi>n</mi>
+                            <mo>&prime;</mo>
+                            <mo>&rArr;</mo>
+                            <mi>m</mi>
+                            <mo>&isin;</mo>
+                            <mo>(</mo>
+                            <mi>m</mi>
+                            <mo>&cup;</mo>
+                            <mo>{</mo>
+                            <mi>m</mi>
+                            <mo>}</mo>
+                            <mo>=</mo>
+                            <mi>n</mi>
+                            <mo>&cup;</mo>
+                            <mo>{</mo>
+                            <mi>n</mi>
+                            <mo>}</mo>
+                            <mo>)</mo>
+                            <mo>&rArr;</mo>
+                            <mi>m</mi>
+                            <mo>&isin;</mo>
+                            <mi>n</mi>
+                            <mo>&or;</mo>
+                            <mi>m</mi>
+                            <mo>&isin;</mo>
+                            <mo>{</mo>
+                            <mi>n</mi>
+                            <mo>}</mo>
+                        </mrow></math></div>
+                        But, we already know that
+                        <math><mrow>
+                            <mi>m</mi>
+                            <mo>&NotEqual;</mo>
+                            <mi>n</mi>
+                            <mo>&rArr;</mo>
+                            <mi>m</mi>
+                            <mo>&notin;</mo>
+                            <mo>{</mo>
+                            <mi>n</mi>
+                            <mo>}</mo>
+                        </mrow></math>. Therefore,
+                        <math><mrow>
+                            <mi>m</mi>
+                            <mo>&isin;</mo>
+                            <mi>n</mi>
+                        </mrow></math>. Doing this for
+                        <math><mrow><mi>n</mi></mrow></math> too, would show that
+                        <math><mrow>
+                            <mi>m</mi>
+                            <mo>&isin;</mo>
+                            <mi>n</mi>
+                            <mo>&and;</mo>
+                            <mi>n</mi>
+                            <mo>&isin;</mo>
+                            <mi>m</mi>
+                        </mrow></math>. But, we just proved that a predecessor is a subset of
+                        its successor. So,
+                        <math><mrow>
+                            <mi>m</mi>
+                            <mo>&subseteq;</mo>
+                            <mi>n</mi>
+                            <mo>&and;</mo>
+                            <mi>n</mi>
+                            <mo>&subseteq;</mo>
+                            <mi>m</mi>
+                            <mo>&rArr;</mo>
+                            <mi>m</mi>
+                            <mo>=</mo>
+                            <mi>n</mi>
+                        </mrow></math>. <b>Contradiction</b>.
+                        <p>
+                            So, we proved that two natural numbers cannot have the same
+                            successor, unless they are the same number.
+                        </p>
+                    </li>
+                </ol>
+            </section>
+
+            <section aria-labelledby="sec-conclusion">
+                <h2 id="sec-conclusion">Conclusion</h2>
+                <p>
+                    We started with the Axiom of Infinity, constructed the smallest
+                    inductive set, and showed that its elements satisfy the Peano axioms.
+                    In doing so, we obtained a construction of the natural numbers using
+                    the basic axioms of set theory discussed above.
+                </p>
+                <p>
+                    It was a pleasure to reconstruct the natural numbers with you. It took me
+                    so much time, typing all of this in HTML. However, the experience was
+                    very delightful. We will prove various theorems and properties of 
+                    &naturals; in the next posts of this series.
+                </p>
+            </section>
+
+            <section aria-labelledby="sec-references">
+                <h2 id="sec-references">References</h2>
+                <ol>
+                    <li id="ref-fundamentals-of-mathematics">
+                        Schröder, Bernd S. W. (2010).
+                        <cite>
+                            Fundamentals of Mathematics:
+                            An Introduction to Proofs, Logic, Sets, and Numbers
+                        </cite>. 1st ed. Wiley.
+                    </li>
+                </ol>
+            </section>
+
+            <section aria-labelledby="sec-notes">
+                <h2 id="sec-notes">Notes</h2>
+                <ol>
+                    <li id="note-1">
+                        Apparently, there are some strange people who start counting from 1.
+                        What surprising things one would see in life XD
+                        <a href="#note-ref-1" aria-label="Back to text">&hookleftarrow;</a>
+                    </li>
+                    <li id="note-2">
+                        The set
+                        <math><mrow>
+                            <mo>{</mo>
+                            <mi>n</mi>
+                            <mo>}</mo>
+                        </mrow></math>
+                        can be constructed from the power set of
+                        <math><mrow><mi>n</mi></mrow></math>, or by using the axiom of
+                        pairing, and make the pair of
+                        <math><mrow><mi>n</mi></mrow></math>
+                        and <math><mrow><mi>n</mi></mrow></math>.
+                        <a href="#note-ref-2" aria-label="Back to text">&hookleftarrow;</a>
+                    </li>
+                </ol>
+            </section>
+        </article>
+    </main>
+</body>
+</html>

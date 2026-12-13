@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="A test page for the visual and semantic elements used in Armin Niknami's blog.">
+    <link rel="stylesheet" href="/css/vendor/pico.classless.blue.min.css">
+    <link rel="stylesheet" href="/css/site.css">
+    <style>.h_iframe-aparat_embed_frame{position:relative;}.h_iframe-aparat_embed_frame .ratio{display:block;width:100%;height:auto;}.h_iframe-aparat_embed_frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;}</style>
+    <title>Article Test Page — Armin Niknami</title>
+</head>
+<body>
+    <header>
+      <nav>
+        <a href="/"><strong>Armin Niknami</strong></a>
+      </nav>
+    </header>
+    <main>
+        <article>
+            <header class="article-header">
+                <h1>Article test page</h1>
+                <p class="article-description">
+                    A page used to test the blog's article styling.
+                </p>
+                <p class="article-dates">
+                    Published
+                    <time datetime="2026-08-31">
+                        August 31, 2026
+                    </time>
+
+                    · Updated
+                    <time datetime="2026-09-02">
+                        September 2, 2026
+                    </time>
+                </p>
+            </header>
+
+            <p>
+                This paragraph contains <code>inline_code()</code>,
+                <strong>important text</strong>, and
+                <em>emphasized text</em>
+            </p>
+
+            <div aria-label="Table of contents">
+                <h2>Contents</h2>
+                <ol>
+                    <li><a href="#sec-code">Code</a></li>
+                    <li><a href="#sec-callouts">Callouts</a></li>
+                    <li><a href="#sec-rules">Rules</a></li>
+                    <li><a href="#sec-quotes">Quotes</a></li>
+                    <li><a href="#sec-tables">Tables</a></li>
+                    <li><a href="#sec-ecs">ECS</a></li>
+                    <li><a href="#sec-references">References</a></li>
+                    <li><a href="#sec-notes">Notes</a></li>
+                </ol>
+            </div>
+
+            <h2 id="sec-code">Code</h2>
+            <pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(void)
+{
+&#9;printf("Hello, world!\nLa Li Lu Le Lo\nAbraham Lincoln\nhot fuzz\nthere will be blood;\n gangs of new york\nDaniel Daylewis\nKuwabara\nSolid Snake\nBig Boss\n");
+&#9;return 0;
+}</code></pre>
+
+            <figure class="embed">
+                <div class="h_iframe-aparat_embed_frame">
+                    <span style="display: block;padding-top: 57%"></span>
+                    <iframe
+                    src="https://www.aparat.com/video/video/embed/videohash/ajp68fw/vt/frame?titleShow=true" 
+                    allowFullScreen="true"
+                    webkitallowfullscreen="true"
+                    mozallowfullscreen="true">
+                    </iframe>
+                </div>
+                <figcaption>A video about topo in math</figcaption>
+            </figure>
+
+            <h2 id="sec-callouts">Callouts</h2>
+
+            <aside class="note"><p>This is a note.</p></aside>
+
+            <aside class="warning"><p>This is a warning.</p></aside>
+
+            <h2 id="sec-rules">Rules</h2>
+
+            <ol>
+                <li>Data Oriented Design<ol>
+                    <li>ECS</li>
+                    <li>SoA</li>
+                    <li>The big OOPs<ul>
+                        <li>Douglass Ross</li>
+                        <li>Sketchpad</li>
+                        <li>Smalltalk<ol>
+                            <li>Message passing</li>
+                            <li>Basic types are objects</li>
+                        </ol></li>
+                        <li>Simula<ul>
+                            <li>Nigard</li>
+                        </ul></li>
+                        <li>C++</li>
+                    </li></ul>
+                </ol></li>
+                <li>structure of arrays</li>
+                <li>OpenGL</li>
+            </ol>
+
+            <ul>
+                <li>OOP<ol>
+                    <li>Another paradigm</li>
+                </ol></li>
+                <li>Java</li>
+                <li>DirectX</li>
+            </ul>
+
+            <h2 id="sec-quotes">Quotes</h2>
+
+            <blockquote>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                    sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+                    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+                    reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+                    deserunt mollit anim id est laborum.
+                </p>
+                <footer>
+                    — <cite>Lorem Ipsum</cite>
+                </footer>
+            </blockquote>
+
+            <blockquote>
+                <p>
+                    “Don't walk in front of me… I may not follow.
+                    Don't walk behind me… I may not lead.
+                    Walk beside me… just be my friend.”
+                </p>
+                <footer>
+                    — <cite>Albert Camus</cite>
+                </footer>
+            </blockquote>
+            <figure class="portrait">
+                <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNcTdiJowO36xmcgVF18en-joP2ehfH-IUm9ns9c70XKZgOQgOp0yo_Rrz&s=10"
+                alt="Albert Camus"
+                width="1500"
+                height="2017"
+                />
+                <figcaption>Albert Camus</figcaption>
+            </figure>
+
+            <p>
+                <q>Without music, life would be a mistake.</q>
+                Friedrich Nietzsche, <cite>Twilight of the Idols</cite>
+            </p>
+            <figure class="portrait">
+                <img
+                src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Nietzsche187a.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+                alt="Friedrich Nietzsche"
+                width="1464"
+                height="1986"
+                />
+                <figcaption>Friedrich Nietzsche</figcaption>
+            </figure>
+
+            <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQulpny7cRqoY6rmCg1LnrYRp2xgFX7i9ZM7TSm5c2szw&s=10"
+            alt="beautiful horizon"
+            width="2400"
+            height="1219"
+            />
+
+            <h2 id="sec-tables">Tables</h2>
+            <div class="table-scroll">
+                <table>
+                    <caption>Collider types supported by the engine</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Type</th>
+                            <th scope="col">Moves</th>
+                            <th scope="col">Resolves collisions</th>
+                            <th scope="col">CCD</th>
+                            <th scope="col">Implemented</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row">Kinematic</th>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                            <td>Yes</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Ghost</th>
+                            <td>Yes</td>
+                            <td>No</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <aside>
+                <h3>Why not closures?</h3>
+                <p>For some reason</p>
+            </aside>
+
+            <details>
+                <summary>Full implementation</summary>
+                <pre><code class="language-c">#include &lt;stdio.h&gt;</code></pre>
+            </details>
+            <details>
+                <summary>Lorem Ipsum</summary>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                    sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+                    nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+                    reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+                    deserunt mollit anim id est laborum.
+                </p>
+            </details>
+
+            <h2 id="sec-ecs">ECS</h2>
+            <p>
+                An <abbr title="Entity Component System">ECS</abbr> stores data in ...
+            </p>
+            <p>
+                A <dfn>generation counter</dfn> is a value stored alongside an entity index
+                to distinguish reused IDs. The standard specifies this behavior
+                <a href="#ref-c-standard">[1]</a>. It can be called a Lorem Ipsum which doesn't have any meaning and I'm just
+                trying my best to make this as long as possible with any gibberish which I can put inside. Did it work?
+                I use the word entity in the C sense here.
+                <sup>
+                    <a href="#note-1"
+                    id="note-ref-1"
+                    aria-label="Footnote 1">1</a>
+                </sup>
+            </p>
+
+            <section aria-labelledby="sec-references">
+                <h2 id="sec-references">References</h2>
+                <ol>
+                    <li id="ref-c-standard">
+                        <cite>
+                            ISO/IEC 9899:2024 — Programming Languages — C
+                        </cite>
+                    </li>
+
+                    <li id="ref-kandr">
+                        Brian Kernighan and Dennis Ritchie,
+                        <cite>The C Programming Language</cite>
+                    </li>
+                </ol>
+            </section>
+
+            <section aria-labelledby="sec-notes">
+                <h2 id="sec-notes">Notes</h2>
+                <ol>
+                    <li id="note-1">
+                        This is different from an object in the
+                        object oriented programming sense.
+                        <a href="#note-ref-1" aria-label="Back to text">↩</a>
+                    </li>
+                </ol>
+            </section>
+        </article>
+    </main>
+</body>
+</html>
