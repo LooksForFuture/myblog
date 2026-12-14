@@ -119,7 +119,8 @@
                     <li>
                         <h3>Axiom of union</h3>
                         <p>
-                            The axiom guarantees that your good old union of sets exists.
+                            The axiom states that for a family of sets, a set exists which contains all
+                            the elements of the sets of that family.
                         </p>
                     </li>
                     <li>
@@ -830,25 +831,14 @@
                             </li>
                             <li>
                                 <p>
-                                    Now, we need to prove that if
+                                    Now, we need to prove that if the induction principle holds for
                                     <math><mrow>
                                         <mi>n</mi>
-                                        <mo>&isin;</mo>
-                                        <mi>A</mi>
-                                    </mrow></math>, then
-                                    <math><mrow>
-                                        <mi>n</mi>
-                                        <mo>&prime;</mo>
-                                        <mo>&isin;</mo>
-                                        <mi>A</mi>
-                                    </mrow></math> (We already know that
+                                    </mrow></math>, then it must also hold for
                                     <math><mrow>
                                         <mi>n</mi>
                                         <mo>&prime;</mo>
-                                        <mi>&naturals;</mi>
                                     </mrow></math>
-                                    but, we also need to prove that it's
-                                    in our subset too).<br>
                                 </p>
                                 Let
                                 <math><mrow>
@@ -902,61 +892,49 @@
                                     <mi>n</mi>
                                     <mo>)</mo>
                                 </mrow></math></div>
-                                In both cases:
-                                <div class="math-container"><math display="block"><mrow>
-                                    <mo>[</mo>
-                                    <mo>(</mo>
-                                    <mi>m</mi>
-                                    <mo>=</mo>
-                                    <mi>n</mi>
-                                    <mo>&rArr;</mo>
-                                    <mi>n</mi>
-                                    <mo>&subseteq;</mo>
-                                    <mo>(</mo>
-                                    <mi>n</mi>
-                                    <mo>&cup;</mo>
-                                    <mo>{</mo>
-                                    <mi>n</mi>
-                                    <mo>}</mo>
-                                    <mo>)</mo>
-                                    <mo>&rArr;</mo>
-                                    <mi>m</mi>
-                                    <mo>&subseteq;</mo>
-                                    <mi>n</mi>
-                                    <mo>&prime;</mo>
-                                    <mo>)</mo>
-                                    <mo>&and;</mo>
-                                    <mo>(</mo>
-                                    <mi>m</mi>
-                                    <mo>&isin;</mo>
-                                    <mi>n</mi>
-                                    <mo>&rArr;</mo>
-                                    <mi>m</mi>
-                                    <mo>&subseteq;</mo>
-                                    <mi>n</mi>
-                                    <mo>(</mo>
-                                    <mtext>by definition</mtext>
-                                    <mo>)</mo>
-                                    <mo>&and;</mo>
-                                    <mi>n</mi>
-                                    <mo>&subseteq;</mo>
-                                    <mi>n</mi>
-                                    <mo>&prime;</mo>
-                                    <mo>&rArr;</mo>
-                                    <mi>m</mi>
-                                    <mo>&subseteq;</mo>
-                                    <mi>n</mi>
-                                    <mo>&prime;</mo>
-                                    <mo>)</mo>
-                                    <mo>]</mo>
-                                    <mo>&rArr;</mo>
-                                    <mi>n</mi>
-                                    <mo>&prime;</mo>
-                                    <mo>&isin;</mo>
-                                    <mi>A</mi>
-                                </mrow></math></div><br>
                                 <p>
-                                    We satisfied the principle of induction. Thus,
+                                    If
+                                    <math><mrow>
+                                        <mi>m</mi>
+                                        <mo>=</mo>
+                                        <mi>n</mi>
+                                    </mrow></math>, then trivially
+                                    <math><mrow>
+                                        <mi>m</mi>
+                                        <mo>&subseteq;</mo>
+                                        <mi>n</mi>
+                                        <mo>&prime;</mo>
+                                    </mrow></math>. And if
+                                    <math><mrow>
+                                        <mi>m</mi>
+                                        <mo>&isin;</mo>
+                                        <mi>n</mi>
+                                    </mrow></math>, then
+                                    <math><mrow>
+                                        <mi>m</mi>
+                                        <mo>&subseteq;</mo>
+                                        <mi>n</mi>
+                                        <mo>(</mo>
+                                        <mtext>by definition</mtext>
+                                        <mo>)</mo>
+                                        <mo>&and;</mo>
+                                        <mi>n</mi>
+                                        <mo>&subseteq;</mo>
+                                        <mi>n</mi>
+                                        <mo>&prime;</mo>
+                                        <mo>&rArr;</mo>
+                                        <mi>m</mi>
+                                        <mo>&subseteq;</mo>
+                                        <mi>n</mi>
+                                        <mo>&prime;</mo>
+                                    </mrow></math>. Which in both cases means that
+                                    <math><mrow>
+                                        <mi>m</mi>
+                                        <mo>&subseteq;</mo>
+                                        <mi>n</mi>
+                                        <mo>&prime;</mo>
+                                    </mrow></math>.
+                                    So, we satisfied the principle of induction. Thus,
                                 </p>
                                 <div class="math-container"><math display="block"><mrow>
                                     <mi>A</mi>
