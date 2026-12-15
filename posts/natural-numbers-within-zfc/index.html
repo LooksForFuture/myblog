@@ -12,7 +12,7 @@
 <body>
     <header>
       <nav>
-        <a href="/"><strong>Armin Niknami</strong></a>
+        <a href="../../"><strong>Armin Niknami</strong></a>
       </nav>
     </header>
     <main>
@@ -61,8 +61,8 @@
                     <li><a href="#sec-construction">Construction</a></li>
                     <li><a href="#sec-proof">Proof</a></li>
                     <li><a href="#sec-conclusion">Conclusion</a></li>
-                    <li><a href="#sec-references">References</a></li>
                     <li><a href="#sec-notes">Notes</a></li>
+                    <li><a href="#sec-references">References</a></li>
                 </ol>
             </div>
 
@@ -85,8 +85,8 @@
                         <h3>Axiom of extensionality</h3>
                         <p>
                             Two sets are identical iff they have the same elements.
-                            <a href="#ref-2">[2, Sec. 2.1]</a>
-                            <a href="#ref-3">[3, p. 5]</a>
+                            <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>,
+                            <a href="#ref-fischer-axiomatic-set-theory">[3, p. 5]</a>
                         </p>
                     </li>
                     <li>
@@ -100,9 +100,13 @@
                             </math>
                             can cause
                             <a href="https://en.wikipedia.org/wiki/Russell%27s_paradox">Russell's paradox</a>.
+                            <a href="#ref-bagaria-set-theory">[2, Sec. 1]</a>
                             That's why we need to restrict our set-builder notation to a
                             subset-building one which only lets us use this notation as a filter
-                            on an already existing set. So, it would be
+                            on an already existing set.
+                            <a href="#ref-fundamentals-of-mathematics">[1, p. 56]</a>,
+                            <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>
+                            So, it would be
                             <math>
                                 <mrow>
                                     <mo>{</mo>
@@ -125,8 +129,8 @@
                         <p>
                             The axiom states that for a family of sets, a set exists which contains all
                             the elements of the sets of that family.
-                            <a href="#ref-2">[2, Sec. 2.1]</a>
-                            <a href="#ref-3">[3, p. 5]</a>
+                            <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>,
+                            <a href="#ref-fischer-axiomatic-set-theory">[3, p. 5]</a>
                         </p>
                     </li>
                     <li>
@@ -159,7 +163,7 @@
                                     <mo>)</mo>
                                 </mrow>
                             </math>
-                            <a href="#ref-2">[2, Sec. 2.1]</a>
+                            <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>
                         </p>
                     </li>
                     <li>
@@ -178,8 +182,8 @@
                                 <mo>}</mo>
                                 <mo>)</mo>
                             </mrow></math>
-                            <a href="#ref-2">[2, Sec. 2.1]</a>
-                            <a href="#ref-3">[3, p. 5]</a>
+                            <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>,
+                            <a href="#ref-fischer-axiomatic-set-theory">[3, p. 5]</a>
                         </p>
                     </li>
                     <li>
@@ -192,7 +196,8 @@
                                 <a href="#note-2"
                                 id="note-ref-2"
                                 aria-label="Footnote 2">2</a>
-                            </sup>:
+                            </sup>
+                            <a href="#ref-modern-set-theory">[5, p. 40]</a>:
                         </p>
                         <div class="math-container"><math display="block"><mrow>
                             <mi>&emptyset;</mi>
@@ -213,7 +218,8 @@
                             <mi>I</mi>
                         </mrow></math></div>
                         <b>Axiom of infinity</b> There exists an inductive set.
-                        <a href="#ref-2">[2, Sec. 2.1]</a>
+                        <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>,
+                        <a href="#ref-stanford-zf-set-theory">[4]</a>
                     </li>
                 </ol>
             </section>
@@ -223,6 +229,7 @@
                 <p>
                     Now we define the characteristics of what we are about to construct.
                     In the beginning, I said that we want our set to satisfy the Peano axioms.
+                    The axioms are as follows: <a href="#ref-fundamentals-of-mathematics">[1, p. 84]</a>
                 </p>
 
                 <ol>
@@ -233,6 +240,7 @@
                                 id="note-ref-1"
                                 aria-label="Footnote 1">1</a>
                             </sup>
+                            <a href="#ref-formulario-mathematico">[7]</a>
                         </p>
                     </li>
                     <li>
@@ -252,6 +260,7 @@
                         </mrow></math>
                         being called the successor of
                         <math><mrow><mi>n</mi></mrow></math>.
+                        <a href="#ref-aitken-peano-axioms">[8, p. 4]</a>
                         We also denote the successor as
                         <math><mrow>
                             <mi>n</mi>
@@ -271,9 +280,11 @@
                         </mrow></math>
                     </li>
                     <li>
-                        The element 0 is not the successor of any natural number
+                        The element 0 is not the successor of any natural number.
+                        <a href="#ref-fundamentals-of-mathematics">[1, p. 84]</a>,
+                        <a href="#ref-aitken-peano-axioms">[8, p. 4]</a>
                     </li>
-                    <li><p>
+                    <li>
                         If <math><mrow>
                             <mi>M</mi>
                             <mo>&subseteq;</mo>
@@ -303,7 +314,9 @@
                             <mi>&naturals;</mi>
                         </mrow></math>.
                         This is called the <b>Principle of Induction</b>.
-                    </p></li>
+                        <a href="#ref-fundamentals-of-mathematics">[1, p. 84]</a>,
+                        <a href="#ref-aitken-peano-axioms">[8, p. 4]</a>
+                    </li>
                     <li>
                         <math><mrow>
                             <mi>n</mi>
@@ -316,6 +329,7 @@
                             <mo>=</mo>
                             <mi>m</mi>
                         </mrow></math>
+                        <a href="#ref-aitken-peano-axioms">[8, p. 4]</a>
                     </li>
                 </ol>
                 <p>
@@ -325,24 +339,29 @@
 
                 <p>
                     The fourth axiom (<b>Principle of Induction</b>) may seem a bit strange.
-                    The basic idea behind it, is that there are no natural numbers beyond those
-                    that can be reached from zero by repeatedly applying the successor function.
-                    In other words, there cannot be a proper subset of the natural numbers that
-                    contains zero and is closed under the successor operation. You may also think why it's
+                    Its basic idea is that there are no natural numbers beyond those
+                    that can be obtained from zero by repeatedly applying the successor function.
+                    More formally, there cannot exist a proper subset of the natural numbers that
+                    contains zero and is closed under the successor operation. In other words, the natural
+                    numbers constitute the smallest inductive set.The induction axiom also allows us to prove
+                    a statement is true for all of &naturals;, by showing it holds for each successor in turn.
+                    <a hre="#ref-charlton-numbers">[10, p. 8]</a>
+                    You may also think why it's
                     different from what you are used to in your proofs. The point is that we
                     still have not defined some of the operations (such as +), so we have to use
                     it this way.
                 </p>
 
                 <p>
-                    The fifth axiom states that the successor function is injective. Peano
-                    introduced a function
+                    The fifth axiom states that the successor function is injective.
+                    <a href="#ref-aitken-peano-axioms">[8, p. 4]</a>
+                    The function
                     <math><mrow>
                         <mi>S</mi>
                         <mo>(</mo>
                         <mi>n</mi>
                         <mo>)</mo>
-                    </mrow></math> called the <b>successor function</b>. By proving its injectivity,
+                    </mrow></math> is usually called the <b>successor function</b>. By proving its injectivity,
                     we show that no two natural numbers have the same successor, unless they are
                     actually the same number. You can read more about the successor function
                     <a href="https://en.wikipedia.org/wiki/Successor_function">here</a>.
@@ -353,6 +372,7 @@
                 <h2 id="sec-intuition">Intuition</h2>
                 <p>
                     The idea behind Peano's work is a recursive formulation of counting.
+                    <a href="#ref-formulario-mathematico">[7]</a>
                 </p>
                 <ul>
                     <li>
@@ -417,8 +437,11 @@
                 <p>
                     As you see, by repeated application of the <b>successor function</b>, we can
                     generate all the natural numbers from a base number (0 in our case).
+                    <a href="#ref-charlton-numbers">[10, p. 7]</a>,
+                    <a href="#ref-gehret-discrete-structures">[11, p. 97]</a>
 
                     Now, let's see how von Neumann made his numbers.
+                    <a href="#ref-von-ordinals">[9]</a>
                 </p>
                 <div class="math-container"><math display="block"><mrow>
                     <mn>0</mn>
@@ -927,7 +950,9 @@
                                         <mo>(</mo>
                                         <mtext>by definition</mtext>
                                         <mo>)</mo>
-                                        <mo>&and;</mo>
+                                    </mrow></math>
+                                    and
+                                    <math><mrow>
                                         <mi>n</mi>
                                         <mo>&subseteq;</mo>
                                         <mi>n</mi>
@@ -1116,56 +1141,19 @@
                 </p>
             </section>
 
-            <section aria-labelledby="sec-references">
-                <h2 id="sec-references">References</h2>
-                <ol>
-                    <li id="ref-fundamentals-of-mathematics">
-                        Schröder, Bernd S. W. (2010).
-                        <cite>
-                            Fundamentals of Mathematics:
-                            An Introduction to Proofs, Logic, Sets, and Numbers
-                        </cite>. 1st ed. Wiley.
-                    </li>
-                    <li id="ref-2">
-                        J. Bagaria, "Set Theory,"
-                        <em>The Stanford Encyclopedia of Philosophy</em>,
-                        Spring 2023 Edition, E. N. Zalta and U. Nodelman, Eds.
-                        [Online]. Available:
-                        <a target="_blank"
-                        rel="noopener noreferrer"
-                        href="https://plato.stanford.edu/archives/spr2023/entries/set-theory/">
-                        https://plato.stanford.edu/archives/spr2023/entries/set-theory/
-                        </a>
-                    </li>
-                    <li id="ref-3">
-                        V. Fischer, <em>Axiomatic Set Theory I</em>,
-                        Lecture Notes, Institute of Mathematics,
-                        University of Vienna, Austria. [Online]. Available:
-                        <a target="_blank"
-                        rel="noopener noreferrer"
-                        href="https://www.logic.univie.ac.at/~vfischer/AxiomaticSetTheoryI.pdf">
-                            https://www.logic.univie.ac.at/~vfischer/AxiomaticSetTheoryI.pdf
-                        </a>
-                    </li>
-                    <li id="ref-4">
-                        "Zermelo-Fraenkel Set Theory (ZF),"
-                        <em>The Stanford Encyclopedia of Philosophy</em>.
-                        [Online]. Available:
-                        <a target="_blank"
-                        rel="noopener noreferrer"
-                        href="https://plato.stanford.edu/entries/set-theory/zf.html">
-                            https://plato.stanford.edu/entries/set-theory/zf.html
-                        </a>
-                    </li>
-                </ol>
-            </section>
-
             <section aria-labelledby="sec-notes">
                 <h2 id="sec-notes">Notes</h2>
                 <ol>
                     <li id="note-1">
                         Apparently, there are some strange people who start counting from 1.
-                        What surprising things one would see in life XD
+                        What surprising things one would see in life XD<br />
+                        Aside from joking some older authors start from 1.
+                        <a href="#ref-aitken-peano-axioms">[8, p. 5]</a>
+                        Peano himself also originally used 1
+                        instead of 0 as the first natural number
+                        <a href="#ref-nova-methodo">[6]</a>
+                        , while he later
+                        switched to 0.<a href="#ref-formulario-mathematico">[7]</a>
                         <a href="#note-ref-1" aria-label="Back to text">&hookleftarrow;</a>
                     </li>
                     <li id="note-2">
@@ -1181,6 +1169,112 @@
                         <math><mrow><mi>n</mi></mrow></math>
                         and <math><mrow><mi>n</mi></mrow></math>.
                         <a href="#note-ref-2" aria-label="Back to text">&hookleftarrow;</a>
+                    </li>
+                </ol>
+            </section>
+
+            <section aria-labelledby="sec-references">
+                <h2 id="sec-references">References</h2>
+                <ol>
+                    <li id="ref-fundamentals-of-mathematics">
+                        Schröder, Bernd S. W. (2010).
+                        <cite>
+                            Fundamentals of Mathematics:
+                            An Introduction to Proofs, Logic, Sets, and Numbers
+                        </cite>. 1st ed. Wiley.
+                    </li>
+                    <li id="ref-bagaria-set-theory">
+                        J. Bagaria,
+                        <cite>Set Theory</cite>,
+                        <em>The Stanford Encyclopedia of Philosophy</em>,
+                        Spring 2023 Edition, E. N. Zalta and U. Nodelman, Eds.
+                        [Online]. Available:
+                        <a target="_blank"
+                        rel="noopener noreferrer"
+                        href="https://plato.stanford.edu/archives/spr2023/entries/set-theory/">
+                        https://plato.stanford.edu/archives/spr2023/entries/set-theory/
+                        </a>
+                    </li>
+                    <li id="ref-fischer-axiomatic-set-theory">
+                        V. Fischer, <cite>Axiomatic Set Theory I</cite>,
+                        Lecture Notes, Institute of Mathematics,
+                        University of Vienna, Austria. [Online]. Available:
+                        <a target="_blank"
+                        rel="noopener noreferrer"
+                        href="https://www.logic.univie.ac.at/~vfischer/AxiomaticSetTheoryI.pdf">
+                            https://www.logic.univie.ac.at/~vfischer/AxiomaticSetTheoryI.pdf
+                        </a>
+                    </li>
+                    <li id="ref-stanford-zf-set-theory">
+                        J. Bagaria,
+                        <cite>Set Theory</cite>, <i>Zermelo-Fraenkel (ZF) axioms</i>
+                        <em>The Stanford Encyclopedia of Philosophy</em>,
+                        Spring 2023 Edition, E. N. Zalta and U. Nodelman, Eds.
+                        [Online]. Available:
+                        <a target="_blank"
+                        rel="noopener noreferrer"
+                        href="https://plato.stanford.edu/entries/set-theory/zf.html">
+                            https://plato.stanford.edu/entries/set-theory/zf.html
+                        </a>
+                    </li>
+                    <li id="ref-modern-set-theory">
+                        Roitman, J (1990). <cite>Introduction to Modern Set Theory</cite>.
+                        New York: Wiley.
+                    </li>
+                    <li id="ref-nova-methodo">
+                        Peano, G (1889)
+                        <cite>Arithmetices principia: nova methodo exposita</cite>.
+                        Turin: Fratres Bocca.
+                    </li>
+                    <li id="ref-formulario-mathematico">
+                        Peano, G (1908)
+                        <cite>Formulario Mathematico</cite>.
+                        5th ed. Turin: Fratelli Bocca.
+                    </li>
+                    <li id="ref-aitken-peano-axioms">
+                        W. Aitken, with updates by L. Holt,
+                        <cite>Chapter 1: The Peano Axioms</cite>
+                        MATH 378, California State University San Marcos,
+                        Jan. 22, 2016. [Online]. Available:
+                        <a href="https://public.csusm.edu/aitken_html/m378_S2016/Ch1PeanoAxioms.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            https://public.csusm.edu/aitken_html/m378_S2016/Ch1PeanoAxioms.pdf
+                        </a>
+                    </li>
+                    <li id="ref-von-ordinals">
+                        von Neumann, J (1923)
+                        <cite>Zur Einführung der transfiniten Zahlen</cite>.
+                        [ARCHIVED]. Available:
+                        <a href="https://web.archive.org/web/20141218090535/http://acta.fyx.hu/acta/showCustomerArticle.action?id=4981&dataObjectType=article&returnAction=showCustomerVolume&sessionDataSetId=39716d660ae98d02&style="
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            On Web Archive
+                        </a>
+                    </li>
+                    <li id="ref-charlton-numbers">
+                        Charlton, S. <cite>Numbers!</cite>
+                        Lecture Notes, Winter Semester 2016/17,
+                        Department of Mathematics, University of Tübingen.
+                        [Online]. Available:
+                        <a href="https://www.math.uni-hamburg.de/en/personen/charlton/teaching/numbers_1617/numbers.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        https://www.math.uni-hamburg.de/en/personen/charlton/teaching/numbers_1617/numbers.pdf
+                        </a>
+                    </li>
+                    <li id="ref-gehret-structures">
+                        Gehret, A.
+                        <cite>
+                            Lecture Notes for Math 61:
+                            Introduction to Discrete Structures
+                            2020. Last revised Mar. 10, 2020. [Online]. Available:
+                            <a href="https://www.mat.univie.ac.at/~agehret/61W20_lecture_notes.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            https://www.mat.univie.ac.at/~agehret/61W20_lecture_notes.pdf
+                            </a>
+                        </cite>
                     </li>
                 </ol>
             </section>
