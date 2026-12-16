@@ -20,18 +20,20 @@
             <header class="article-header">
                 <h1>Constructing natural numbers within ZFC</h1>
                 <p class="article-description">
-                    This is my very first post in a series about reconstruction of mathematics
-                    from first principles (no, not another Principia Mathematica). I write this
-                    post as a student, for students.
-                    This article was inspired by the construction presented in
+                    This is the first post in a series on reconstructing mathematics from first
+                    principles (no, not another Principia Mathematica!).
+
+                    I am writing this post as a student, for students. It is inspired by
+                    the construction presented in
                     <a href="#ref-fundamentals-of-mathematics">
                         Bernd S. W. Schröder's book.
                     </a>
-                    Some explanations and proofs have been reorganized and expanded to
-                    address points that I personally found difficult when first
-                    studying the subject, while not being verbose.
-                    I will use von Neumann's set-theoretic natural numbers, and try to
-                    prove how they adhere to Peano axioms.
+                    I have reorganized and
+                    expanded some of the explanations and proofs to address points that I personally
+                    found difficult when first studying the subject, while keeping the discussion concise.
+
+                    I will use von Neumann's set-theoretic construction of the natural numbers and attempt to
+                    prove that these numbers satisfy the Peano axioms.
                 </p>
                 <p class="article-dates">
                     Published
@@ -42,20 +44,23 @@
             </header>
 
             <p>
-                We usually take natural numbers for granted. But, one can't deny how
-                fascinating it is to reconstruct them using only a handful of
-                simple assumptions. Our fundamental toolbox is ZFC set theory.
-                Some familiarity with ZFC is helpful, but one can still follow this post if you
-                have only studied naive set theory. We are going to introduce Peano
-                axioms, but don't dive very deep into them. You may find the last sections
-                a bit easier by knowing mathematical induction. Yet again, it's not mandatory.
-                We will also use proof by contradiction, much to intuitionists' delight.
+                We usually take the natural numbers for granted. Yet, one cannot deny how fascinating it
+                is to reconstruct them from just a handful of simple assumptions.
+
+                Our fundamental toolbox will be ZFC set theory. Some familiarity with ZFC is helpful,
+                but you can still follow this post even if you have studied only naive set theory.
+
+                We will introduce the Peano axioms, but we will not delve too deeply into them.
+                Familiarity with mathematical induction may make the final sections a little easier
+                to follow, although it is not essential.
+
+                We will also make use of proof by contradiction, much to the delight of intuitionists.
             </p>
 
             <div role="navigation" aria-label="Table of contents">
                 <h2>Contents</h2>
                 <ol>
-                    <li><a href="#sec-axioms-used">Axioms used in this construction</a></li>
+                    <li><a href="#sec-axioms-used">Axioms used</a></li>
                     <li><a href="#sec-peano-axioms">Peano axioms</a></li>
                     <li><a href="#sec-intuition">Intuition</a></li>
                     <li><a href="#sec-construction">Construction</a></li>
@@ -67,18 +72,17 @@
             </div>
 
             <section aria-labelledby="sec-axioms-used">
-                <h2 id="sec-axioms-used">Axioms used in this construction</h2>
+                <h2 id="sec-axioms-used">Axioms used</h2>
                 <p>
-                    ZFC (Zermelo–Fraenkel set theory with the Axiom of Choice) is one of the axiomatic theories of sets. It contains
-                    axioms that help us avoid ambiguity in our proofs. It's going to be
-                    used as our very first building blocks. Not all the axioms are going to be used
-                    here. However, we'll use the axiom of infinity. So, finitists need to tolerate us
-                    a bit :D
+                    ZFC (Zermelo–Fraenkel set theory with the Axiom of Choice) is one of the
+                    standard axiomatic foundations of set theory. It provides a collection of
+                    axioms that help us avoid ambiguity in mathematical proofs. We will use it as
+                    our starting point. Not all of its axioms will be needed here; however, we will
+                    make use of the Axiom of Infinity. So, finitists, please bear with us! :D
                 </p>
 
-                <aside class="note"><p>I'm going to explain the ZFC axioms which we are going to use.
-                    If you are familiar with them already, you can safely skip
-                    this section.</p></aside>
+                <aside class="note"><p>I will introduce the ZFC axioms that we will need. If you are
+                    already familiar with them, feel free to skip this section.</p></aside>
 
                 <ol>
                     <li>
@@ -98,7 +102,7 @@
                                     <mo>{</mo><mi>x</mi><mo>&VerticalBar;</mo><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo>
                                 </mrow>
                             </math>
-                            can cause
+                            can lead to
                             <a href="https://en.wikipedia.org/wiki/Russell%27s_paradox">Russell's paradox</a>.
                             <a href="#ref-bagaria-set-theory">[2, Sec. 1]</a>
                             That's why we need to restrict our set-builder notation to a
@@ -142,7 +146,7 @@
                                     <mi>x</mi>
                                     <mo>:</mo>
                                     <mi>&Exists;</mi>
-                                    <mi>&Pscr;</mi>
+                                    <mi>P</mi>
                                     <mo>(</mo>
                                     <mi>x</mi>
                                     <mo>)</mo>
@@ -156,7 +160,7 @@
                                     <mo>&iff;</mo>
                                     <mi>y</mi>
                                     <mo>&isin;</mo>
-                                    <mi>&Pscr;</mi>
+                                    <mi>P</mi>
                                     <mo>(</mo>
                                     <mi>x</mi>
                                     <mo>)</mo>
@@ -227,8 +231,8 @@
             <section aria-labelledby="sec-peano-axioms">
                 <h2 id="sec-peano-axioms">Peano axioms</h2>
                 <p>
-                    Now we define the characteristics of what we are about to construct.
-                    In the beginning, I said that we want our set to satisfy the Peano axioms.
+                    Now, let's define the properties we want the object we are about to construct to satisfy.
+                    At the beginning, I mentioned that we want our set to satisfy the Peano axioms.
                     The axioms are as follows: <a href="#ref-fundamentals-of-mathematics">[1, p. 84]</a>
                 </p>
 
@@ -333,23 +337,25 @@
                     </li>
                 </ol>
                 <p>
-                    The Peano axioms describe the basic structure and properties that we
-                    expect the natural numbers to have.
+                    The Peano axioms describe the basic structure and properties that we expect the
+                    natural numbers to have.
                 </p>
 
                 <p>
-                    The fourth axiom (<b>Principle of Induction</b>) may seem a bit strange.
-                    Its basic idea is that there are no natural numbers beyond those
-                    that can be obtained from zero by repeatedly applying the successor function.
-                    More formally, there cannot exist a proper subset of the natural numbers that
-                    contains zero and is closed under the successor operation. In other words, the natural
-                    numbers constitute the smallest inductive set.The induction axiom also allows us to prove
-                    a statement is true for all of &naturals;, by showing it holds for each successor in turn.
-                    <a hre="#ref-charlton-numbers">[10, p. 8]</a>
-                    You may also think why it's
-                    different from what you are used to in your proofs. The point is that we
-                    still have not defined some of the operations (such as +), so we have to use
-                    it this way.
+                    The fourth axiom (<b>the Principle of Induction</b>) may seem a little strange at first.
+                    Its basic idea is that there are no natural numbers beyond those that can be
+                    obtained from zero by repeatedly applying the successor function. More formally,
+                    there is no proper subset of the natural numbers that contains zero and is
+                    closed under the successor operation. In other words, the natural numbers form
+                    the smallest inductive set.
+
+                    The induction axiom also allows us to prove that a statement holds for all elements
+                    of N by showing that it holds for zero and is preserved under the
+                    successor operation.<a hre="#ref-charlton-numbers">[10, p. 8]</a>
+
+                    You may wonder why this formulation differs from the one you are used to
+                    seeing in proofs. The reason is that we have not yet defined certain operations
+                    (such as addition), so we must formulate the principle in this way.
                 </p>
 
                 <p>
@@ -361,9 +367,9 @@
                         <mo>(</mo>
                         <mi>n</mi>
                         <mo>)</mo>
-                    </mrow></math> is usually called the <b>successor function</b>. By proving its injectivity,
-                    we show that no two natural numbers have the same successor, unless they are
-                    actually the same number. You can read more about the successor function
+                    </mrow></math> is usually called the <b>successor function</b>. Its injectivity
+                    means that no two distinct natural numbers have the same successor. You can read
+                    more about the successor function
                     <a href="https://en.wikipedia.org/wiki/Successor_function">here</a>.
                 </p>
             </section>
@@ -574,7 +580,7 @@
                         <mo>&rArr;</mo>
                         <mi>C</mi>
                         <mo>&isin;</mo>
-                        <mi>&Pscr;</mi>
+                        <mi>P</mi>
                         <mo>(</mo>
                         <mi>I</mi>
                         <mo>)</mo>
@@ -587,7 +593,7 @@
                         <mo>{</mo>
                         <mi>C</mi>
                         <mo>&isin;</mo>
-                        <mi>&Pscr;</mi>
+                        <mi>P</mi>
                         <mo>(</mo>
                         <mi>I</mi>
                         <mo>)</mo>
@@ -598,7 +604,7 @@
                     Every inductive subset of <math><mrow><mi>I</mi></mrow></math>
                     is an element of
                     <math><mrow>
-                        <mi>&Pscr;</mi>
+                        <mi>P</mi>
                         <mo>(</mo>
                         <mi>I</mi>
                         <mo>)</mo>
@@ -657,19 +663,22 @@
                     </mrow></math> is a subset of <math><mrow><mi>I</mi></mrow></math>,
                     we can use the axiom schema of specification to construct their
                     intersection as a subset of <math><mrow><mi>I</mi></mrow></math>.</i>
-
-                    Congratulations. The set of naturals was just constructed. You may be
-                    wondering why we defined it as the intersection of a family of sets.
-                    The reason is that by using intersection over a family of sets, we just keep the
-                    desired common elements and leave other elements out. So, we found the
-                    smallest set that satisfies the desired properties.
-                    <i>
-                        There can be larger inductive sets, but they don't necessarily
-                        satisfy the induction principle. This is precisely why we construct
-                        the smallest inductive set.
-                    </i>
-                    Now, we need to prove the Peano axioms for our construction.
                 </p>
+
+                <p>
+                    Congratulations! We have just constructed the set of natural numbers.
+
+                    You may be wondering why we defined it as the intersection of a family of sets.
+                    The reason is that taking the intersection of a family of sets allows us to
+                    retain precisely the elements shared by all the sets while excluding the others.
+                    In this way, we obtain the smallest set satisfying the desired properties.
+                    <i>
+                        There may be larger inductive sets, but they are not necessarily the smallest
+                        ones satisfying our requirements. This is precisely why we construct the
+                        smallest inductive set.
+                    </i>
+                </p>
+                Now, we need to verify that our construction satisfies the Peano axioms.
             </section>
 
             <section aria-labelledby="sec-proof">
@@ -1128,16 +1137,16 @@
             <section aria-labelledby="sec-conclusion">
                 <h2 id="sec-conclusion">Conclusion</h2>
                 <p>
-                    We started with the Axiom of Infinity, constructed the smallest
-                    inductive set, and showed that its elements satisfy the Peano axioms.
-                    In doing so, we obtained a construction of the natural numbers using
-                    the basic axioms of set theory discussed above.
+                    We began with the Axiom of Infinity, constructed the smallest inductive set,
+                    and showed that, together with the successor function, it satisfies the Peano axioms.
+                    In doing so, we obtained a construction of the natural numbers from the basic axioms
+                    of set theory introduced above.
                 </p>
                 <p>
-                    It was a pleasure to reconstruct the natural numbers with you. It took me
-                    so much time, typing all of this in HTML. However, the experience was
-                    very delightful. We will prove various theorems and properties of
-                    &naturals; in the next posts of this series.
+                    It was a pleasure reconstructing the natural numbers with you.
+                    Writing all of this in HTML took quite a while, but I thoroughly enjoyed the
+                    process. In the upcoming posts in this series, we will prove various theorems
+                    and explore further properties of &naturals;.
                 </p>
             </section>
 

@@ -72,6 +72,7 @@ figure.portrait img {
 .math-container {
     max-width: 100%;
     overflow-x: auto;
+    overflow-y: visible;
 }
 
 .math-container math {
