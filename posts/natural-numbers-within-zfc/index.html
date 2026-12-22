@@ -32,13 +32,18 @@
                     expanded some of the explanations and proofs to address points that I personally
                     found difficult when first studying the subject, while keeping the discussion concise.
 
-                    I will use von Neumann's set-theoretic construction of the natural numbers and attempt to
+                    I will use von Neumann's set-theoretic construction of the natural numbers and
                     prove that these numbers satisfy the Peano axioms.
                 </p>
                 <p class="article-dates">
                     Published
                     <time datetime="2026-12-13">
                         December 13, 2026
+                    </time>
+
+                    - Last Updated
+                    <time datetime="2026-12-22">
+                        December 22, 2026
                     </time>
                 </p>
             </header>
@@ -88,7 +93,7 @@
                     <li>
                         <h3>Axiom of extensionality</h3>
                         <p>
-                            Two sets are identical iff they have the same elements.
+                            Two sets are identical <i>iff</i> they have the same elements.
                             <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>,
                             <a href="#ref-fischer-axiomatic-set-theory">[3, p. 5]</a>
                         </p>
@@ -96,21 +101,20 @@
                     <li>
                         <h3>Axiom schema of specification</h3>
                         <p>
-                            The set-builder notation which we have used since school
+                            The set-builder notation that we have used since school,
                             <math>
                                 <mrow>
-                                    <mo>{</mo><mi>x</mi><mo>&VerticalBar;</mo><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo>
+                                    <mo>{</mo><mi>x</mi><mo>:</mo><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo>
                                 </mrow>
-                            </math>
+                            </math>,
                             can lead to
                             <a href="https://en.wikipedia.org/wiki/Russell%27s_paradox">Russell's paradox</a>.
                             <a href="#ref-bagaria-set-theory">[2, Sec. 1]</a>
-                            That's why we need to restrict our set-builder notation to a
-                            subset-building one which only lets us use this notation as a filter
-                            on an already existing set.
+                            That's why we need to strict set-builder notation so that it only acts as a
+                            filter on an existing set.
                             <a href="#ref-fundamentals-of-mathematics">[1, p. 56]</a>,
                             <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>
-                            So, it would be
+                            Thus, it would be
                             <math>
                                 <mrow>
                                     <mo>{</mo>
@@ -129,10 +133,21 @@
                         </p>
                     </li>
                     <li>
+                        <h3>Axiom of null set</h3>
+                        <p>
+                            There exists a set, denoted by &emptyset; and called the empty set,
+                            which has no elements.
+                            <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a><br>
+                            Since this axiom can be derived from <b>Axiom schema of specification</b>
+                            <a href="#ref-fundamentals-of-mathematics">[1, p. 56]</a>,
+                            some authors may omit it.
+                        </p>
+                    </li>
+                    <li>
                         <h3>Axiom of union</h3>
                         <p>
-                            The axiom states that for a family of sets, a set exists which contains all
-                            the elements of the sets of that family.
+                            The axiom states that for any family of sets, there exists a set whose elements
+                            are precisely the elements of the sets in that family.
                             <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>,
                             <a href="#ref-fischer-axiomatic-set-theory">[3, p. 5]</a>
                         </p>
@@ -140,17 +155,12 @@
                     <li>
                         <h3>Axiom of power set</h3>
                         <p>
-                            For any set
                             <math>
                                 <mrow>
+                                    <mo>&forall;</mo>
                                     <mi>x</mi>
-                                    <mo>:</mo>
                                     <mi>&Exists;</mi>
-                                    <mi>P</mi>
-                                    <mo>(</mo>
-                                    <mi>x</mi>
-                                    <mo>)</mo>
-                                    <mo>;</mo>
+                                    <mi>z</mi>
                                     <mi>&forall;</mi>
                                     <mi>y</mi>
                                     <mo>(</mo>
@@ -160,21 +170,28 @@
                                     <mo>&iff;</mo>
                                     <mi>y</mi>
                                     <mo>&isin;</mo>
-                                    <mi>P</mi>
-                                    <mo>(</mo>
-                                    <mi>x</mi>
-                                    <mo>)</mo>
+                                    <mi>z</mi>
                                     <mo>)</mo>
                                 </mrow>
                             </math>
+                            Since every set provably has a unique 'power set', we introduce the notation
+                            <math><mrow>
+                                <mi>P</mi>
+                                <mo>(</mo>
+                                <mi>x</mi>
+                                <mo>)</mo>
+                            </mrow></math> to denote it.
                             <a href="#ref-bagaria-set-theory">[2, Sec. 2.1]</a>
+                            <a href="ref-stanford-zf-set-theory">[4]</a>
                         </p>
                     </li>
                     <li>
                         <h3>Axiom of pairing</h3>
                         <p>
-                            If x and y are sets, then there exists a set containing both x and y
-                            as elements
+                            If <math><mrow><mi>x</mi></mrow></math> and
+                            <math><mrow><mi>y</mi></mrow></math> are sets, then there exists a set
+                            containing precisely x and y
+                            as elements and no other elements.
                             <math><mrow>
                                 <mo>(</mo>
                                 <mi>z</mi>
@@ -226,6 +243,335 @@
                         <a href="#ref-stanford-zf-set-theory">[4]</a>
                     </li>
                 </ol>
+                We also use the definition used by <a href="#ref-fundamentals-of-mathematics">[1]</a>
+                for functions. The following definitions follow:
+                <ul>
+                    <li>
+                        <b>Definition</b> Let <math><mrow><mi>A</mi></mrow></math> and
+                        <math><mrow><mi>B</mi></mrow></math> be sets and let
+                        <math><mrow><mi>a</mi><mo>&isin;</mo><mi>A</mi></mrow></math> and
+                        <math><mrow><mi>b</mi><mo>&isin;</mo><mi>B</mi></mrow></math> be objects. Then we
+                        define the <b>ordered pair</b>
+                        <math><mrow>
+                            <mo>(</mo>
+                            <mi>a</mi>
+                            <mo>,</mo>
+                            <mi>b</mi>
+                            <mo>)</mo>
+                        </mrow></math> to be
+                        <math><mrow>
+                            <mo>(</mo>
+                            <mi>a</mi>
+                            <mo>,</mo>
+                            <mi>b</mi>
+                            <mo>)</mo>
+                            <mo>=</mo>
+                            <mo>{</mo>
+                            <mo>{</mo>
+                            <mi>a</mi>
+                            <mo>}</mo>
+                            <mo>,</mo>
+                            <mo>{</mo>
+                            <mi>a</mi>
+                            <mo>,</mo>
+                            <mi>b</mi>
+                            <mo>}</mo>
+                            <mo>}</mo>
+                        </mrow></math>
+                        <a href="#ref-fundamentals-of-mathematics">[1, p. 74]</a>.
+                        The notation suggests that the ordered pair is a set. We can verify this with
+                        the axioms, because
+                        <math><mrow>
+                            <mo>{</mo><mi>a</mi><mo>}</mo>
+                        </mrow></math> and
+                        <math><mrow>
+                            <mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>}</mo>
+                        </mrow></math> are subsets of
+                        <math><mrow>
+                            <mi>A</mi>
+                            <mo>&cup;</mo>
+                            <mi>B</mi>
+                        </mrow></math>, that is, they are elements of
+                        <math><mrow>
+                            <mi>P</mi>
+                            <mo>(</mo>
+                            <mi>A</mi>
+                            <mo>&cup;</mo>
+                            <mi>B</mi>
+                            <mo>)</mo>
+                        </mrow></math>. But, then
+                        <math><mrow>
+                            <mo>{</mo>
+                            <mo>{</mo>
+                            <mi>a</mi>
+                            <mo>}</mo>
+                            <mo>,</mo>
+                            <mo>{</mo>
+                            <mi>a</mi>
+                            <mo>,</mo>
+                            <mi>b</mi>
+                            <mo>}</mo>
+                            <mo>}</mo>
+                        </mrow></math> is a subset of
+                        <math><mrow>
+                            <mi>P</mi>
+                            <mo>(</mo>
+                            <mi>A</mi>
+                            <mo>&cup;</mo>
+                            <mi>B</mi>
+                            <mo>)</mo>
+                        </mrow></math>
+                        <a href="#ref-fundamentals-of-mathematics">[1, p. 74]</a>.
+                        <sup>
+                            <a href="#note-3">3</a>
+                        </sup>
+                    </li>
+                    <li>
+                        <b>Definition</b>
+                        Let <math><mrow><mi>A</mi></mrow></math> and <math><mrow><mi>B</mi></mrow></math>
+                        be sets. Then we define the <b>cartesian product</b>, or <b>product</b>,
+                        to be the set
+                        <math><mrow>
+                            <mi>A</mi>
+                            <mo>&Cross;</mo>
+                            <mi>B</mi>
+                            <mo>=</mo>
+                            <mo>{</mo>
+                            <mo>(</mo>
+                            <mi>a</mi>
+                            <mo>,</mo>
+                            <mi>b</mi>
+                            <mo>)</mo>
+                            <mo>:</mo>
+                            <mi>a</mi>
+                            <mo>&isin;</mo>
+                            <mi>A</mi>
+                            <mo>,</mo>
+                            <mi>b</mi>
+                            <mo>&isin;</mo>
+                            <mi>B</mi>
+                            <mo>}</mo>
+                        </mrow></math>. <a href="#ref-fundamentals-of-mathematics">[1, p. 74]</a>
+                    </li>
+                    <li>
+                        <b>Definition</b>
+                        Let <math><mrow><mi>A</mi></mrow></math> and <math><mrow><mi>B</mi></mrow></math>
+                        be sets. Then any subset
+                        <math><mrow>
+                            <mi>~</mi>
+                            <mo>&subseteq;</mo>
+                            <mi>A</mi>
+                            <mo>&Cross;</mo>
+                            <mi>B</mi>
+                        </mrow></math> is also called a relation <i>relation</i> from
+                        <math><mrow><mi>A</mi></mrow></math> to <math><mrow><mi>B</mi></mrow></math>.
+                        <a href="#ref-fundamentals-of-mathematics">[1, p. 74]</a>
+                    </li>
+                    <li>
+                        <b>Notation</b>
+                        Let <math><mrow><mi>A</mi></mrow></math> and <math><mrow><mi>B</mi></mrow></math>
+                        be sets and let <math><mrow><mi>~</mi></mrow></math> be a relation from
+                        <math><mrow><mi>A</mi></mrow></math> to <math><mrow><mi>B</mi></mrow></math>.
+                        We denote the fact that <math><mrow><mi>~</mi></mrow></math> is a relation from
+                        <math><mrow><mi>A</mi></mrow></math> to
+                        <math><mrow><mi>B</mi></mrow></math> by writing
+                        <math><mrow>
+                            <mi>~</mi>
+                            <mo>:</mo>
+                            <mi>A</mi>
+                            <mo>&rarr;</mo>
+                            <mi>B</mi>
+                        </mrow></math>. <a href="#ref-fundamentals-of-mathematics">[1, p. 75]</a>
+                    </li>
+                    <li>
+                        <b>Definition</b>
+                        Let <math><mrow><mi>A</mi></mrow></math> and <math><mrow><mi>B</mi></mrow></math>
+                        be sets and let
+                        <math><mrow>
+                            <mi>f</mi>
+                            <mo>:</mo>
+                            <mi>A</mi>
+                            <mo>&rarr;</mo>
+                            <mi>B</mi>
+                        </mrow></math> be a relation from
+                        <math><mrow><mi>A</mi></mrow></math> to <math><mrow><mi>B</mi></mrow></math>.
+                        Then, <math><mrow><mi>f</mi></mrow></math> is called a <b>function</b>
+                        <i>iff</i> the following hold.
+                        <a href="#ref-fundamentals-of-mathematics">[1, p. 76]</a>
+                        <ol>
+                            <li>
+                                The relation <i>f</i> is <b>well-defined</b>, that is, for all
+                                <math><mrow><mi>a</mi><mo>&isin;</mo><mi>A</mi></mrow></math> and
+                                <math><mrow>
+                                    <msub>
+                                        <mi>b</mi>
+                                        <mn>1</mn>
+                                    </msub>
+                                    <mo>,</mo>
+                                    <msub>
+                                        <mi>b</mi>
+                                        <mn>2</mn>
+                                    </msub>
+                                    <mo>&isin;</mo>
+                                    <mi>B</mi>
+                                </mrow></math> we have that if
+                                <math><mrow>
+                                    <mo>(</mo>
+                                    <mi>a</mi>
+                                    <mo>,</mo>
+                                    <msub>
+                                        <mi>b</mi>
+                                        <mn>1</mn>
+                                    </msub>
+                                    <mo>)</mo>
+                                    <mo>&isin;</mo>
+                                    <mi>f</mi>
+                                    <mo>&and;</mo>
+                                    <mo>(</mo>
+                                    <mi>a</mi>
+                                    <mo>,</mo>
+                                    <msub>
+                                        <mi>b</mi>
+                                        <mn>2</mn>
+                                    </msub>
+                                    <mo>)</mo>
+                                    <mo>&isin;</mo>
+                                    <mi>f</mi>
+                                    <mo>&Implies;</mo>
+                                    <msub>
+                                        <mi>b</mi>
+                                        <mn>1</mn>
+                                    </msub>
+                                    <mo>=</mo>
+                                    <msub>
+                                        <mi>b</mi>
+                                        <mn>2</mn>
+                                    </msub>
+                                </mrow></math>.
+                            </li>
+                            <li>
+                                The relation <i>f</i> is <b>totally defined</b>, that is, for every
+                                <math><mrow><mi>a</mi><mo>&isin;</mo><mi>A</mi></mrow></math> there is a
+                                <math><mrow><mi>b</mi><mo>&isin;</mo><mi>B</mi></mrow></math> so that
+                                <math><mrow>
+                                    <mo>(</mo>
+                                    <mi>a</mi>
+                                    <mo>,</mo>
+                                    <mi>b</mi>
+                                    <mo>)</mo>
+                                    <mo>&isin;</mo>
+                                    <mi>f</mi>
+                                </mrow></math>.
+                            </li>
+                        </ol>
+                    </li>
+                    <li>
+                        <b>Notation</b>
+                        Let <math><mrow><mi>A</mi></mrow></math> and <math><mrow><mi>B</mi></mrow></math>
+                        be sets and let <i>f</i> be a function from
+                        <math><mrow><mi>A</mi></mrow></math> to <math><mrow><mi>B</mi></mrow></math>. Then,
+                        instead of
+                        <math><mrow>
+                            <mo>(</mo>
+                            <mi>a</mi>
+                            <mo>,</mo>
+                            <mi>b</mi>
+                            <mo>)</mo>
+                            <mo>&isin;</mo>
+                        </mrow></math> we will usually write
+                        <math><mrow>
+                            <mi>f</mi>
+                            <mo>(</mo>
+                            <mi>a</mi>
+                            <mo>)</mo>
+                            <mo>=</mo>
+                            <mi>b</mi>
+                        </mrow></math>. Moreover, we will often abbreviate the
+                        declaration "let <i>f</i> be a function from
+                        <math><mrow><mi>A</mi></mrow></math> to <math><mrow><mi>B</mi></mrow></math>" by
+                        "let <math><mrow>
+                            <mi>f</mi>
+                            <mo>:</mo>
+                            <mi>A</mi>
+                            <mo>&rarr;</mo>
+                            <mi>B</mi>
+                        </mrow></math> be a function." <a href="#ref-fundamentals-of-mathematics">[1, p. 76]</a>
+                    </li>
+                    <li>
+                        <b>Definition</b>
+                        Let <math><mrow><mi>A</mi></mrow></math> and <math><mrow><mi>B</mi></mrow></math> and
+                        let <math><mrow>
+                            <mi>f</mi>
+                            <mo>:</mo>
+                            <mi>A</mi>
+                            <mo>&rarr;</mo>
+                            <mi>B</mi>
+                        </mrow></math> be a function. Then <i>f</i> is called <b>injective</b> or
+                        <b>one-to-one</b> <i>iff</i> for all
+                        <math><mrow>
+                            <mi>x</mi>
+                            <mo>,</mo>
+                            <mi>y</mi>
+                            <mo>&isin;</mo>
+                            <mi>A</mi>
+                        </mrow></math> the inequality
+                        <math><mrow>
+                            <mi>x</mi>
+                            <mo>&NotEqual;</mo>
+                            <mi>y</mi>
+                        </mrow></math> implies
+                        <math><mrow>
+                            <mi>f</mi>
+                            <mo>(</mo>
+                            <mi>x</mi>
+                            <mo>)</mo>
+                            <mo>&NotEqual;</mo>
+                            <mi>f</mi>
+                            <mo>(</mo>
+                            <mi>y</mi>
+                            <mo>)</mo>
+                        </mrow></math>. <a href="#ref-fundamentals-of-mathematics">[1, p. 77]</a><br>
+                        Because it is inconvenient to work with inequalities, we usually work with the
+                        contrapositive of the definition of injectivity.
+                        <a href="#ref-fundamentals-of-mathematics">[1, p. 77]</a><br>
+                    </li>
+                    <li>
+                        <b>Proposition</b>
+                        Let <math><mrow><mi>A</mi></mrow></math> and <math><mrow><mi>B</mi></mrow></math> and
+                        let <math><mrow>
+                            <mi>f</mi>
+                            <mo>:</mo>
+                            <mi>A</mi>
+                            <mo>&rarr;</mo>
+                            <mi>B</mi>
+                        </mrow></math> be a function. Then <i>f</i> is injective <i>iff</i>  for all
+                        <math><mrow>
+                            <mi>x</mi>
+                            <mo>,</mo>
+                            <mi>y</mi>
+                            <mo>&isin;</mo>
+                            <mi>A</mi>
+                        </mrow></math> we have that
+                        <math><mrow>
+                            <mi>f</mi>
+                            <mo>(</mo>
+                            <mi>x</mi>
+                            <mo>)</mo>
+                            <mo>=</mo>
+                            <mi>f</mi>
+                            <mo>(</mo>
+                            <mi>y</mi>
+                            <mo>)</mo>
+                        </mrow></math> implies
+                        <math><mrow>
+                            <mi>x</mi>
+                            <mo>=</mo>
+                            <mi>y</mi>
+                        </mrow></math>.
+                        <a href="#ref-fundamentals-of-mathematics">[1, p. 77]</a><br>
+                        <b>Proof.</b> This is just the contrapositive of the first definition of injectivity.
+                    </li>
+                </ul>
             </section>
 
             <section aria-labelledby="sec-peano-axioms">
@@ -235,6 +581,28 @@
                     At the beginning, I mentioned that we want our set to satisfy the Peano axioms.
                     The axioms are as follows: <a href="#ref-fundamentals-of-mathematics">[1, p. 84]</a>
                 </p>
+
+                <aside class="note"><p>
+                    &naturals; is the set of natural numbers, by which we mean the nonnegative integers,
+                    that is,
+                    <math><mrow>
+                        <mi>&naturals;</mi>
+                        <mo>=</mo>
+                        <mo>{</mo>
+                        <mn>0</mn>
+                        <mo>,</mo>
+                        <mn>1</mn>
+                        <mo>,</mo>
+                        <mn>2</mn>
+                        <mo>,</mo>
+                        <mn>3</mn>
+                        <mo>,</mo>
+                        <mo>...</mo>
+                        <mo>}</mo>
+                    </mrow></math>.
+                    Beware that texts differ in wether they include 0 in their concept of natural number;
+                    in this development we will.
+                </p></aside>
 
                 <ol>
                     <li>
@@ -270,7 +638,7 @@
                             <mi>n</mi>
                             <mo>&prime;</mo>
                         </mrow></math>
-                        throughout our proof.
+                        throughout our proves.
                         <math><mrow>
                             <mo>(</mo>
                             <mi>S</mi>
@@ -281,7 +649,7 @@
                             <mi>n</mi>
                             <mo>&prime;</mo>
                             <mo>)</mo>
-                        </mrow></math>
+                        </mrow></math>.
                     </li>
                     <li>
                         The element 0 is not the successor of any natural number.
@@ -298,7 +666,7 @@
                         <math><mrow>
                             <mn>0</mn>
                             <mo>&isin;</mo>
-                            <mn>M</mn>
+                            <mi>M</mi>
                             <mo>&and;</mo>
                             <mo>(</mo>
                             <mo>&forall;</mo>
@@ -311,8 +679,8 @@
                             <mo>&isin;</mo>
                             <mi>M</mi>
                             <mo>)</mo>
-                        </mrow></math>
-                        then <math><mrow>
+                        </mrow></math>, then
+                        <math><mrow>
                             <mi>M</mi>
                             <mo>=</mo>
                             <mi>&naturals;</mi>
@@ -323,12 +691,19 @@
                     </li>
                     <li>
                         <math><mrow>
+                            <mi>&forall;</mi>
+                            <mi>m</mi>
+                            <mo>,</mo>
+                            <mi>n</mi>
+                            <mo>&isin;</mo>
+                            <mi>&naturals;</mi>
+                            <mo>;</mo>
                             <mi>n</mi>
                             <mo>&prime;</mo>
                             <mo>=</mo>
                             <mi>m</mi>
                             <mo>&prime;</mo>
-                            <mo>&iff;</mo>
+                            <mo>&rArr;</mo>
                             <mi>n</mi>
                             <mo>=</mo>
                             <mi>m</mi>
@@ -350,8 +725,8 @@
                     the smallest inductive set.
 
                     The induction axiom also allows us to prove that a statement holds for all elements
-                    of N by showing that it holds for zero and is preserved under the
-                    successor operation.<a hre="#ref-charlton-numbers">[10, p. 8]</a>
+                    of &naturals; by showing that it holds for zero and is preserved under the
+                    successor operation. <a hre="#ref-charlton-numbers">[10, p. 8]</a>
 
                     You may wonder why this formulation differs from the one you are used to
                     seeing in proofs. The reason is that we have not yet defined certain operations
@@ -361,15 +736,8 @@
                 <p>
                     The fifth axiom states that the successor function is injective.
                     <a href="#ref-aitken-peano-axioms">[8, p. 4]</a>
-                    The function
-                    <math><mrow>
-                        <mi>S</mi>
-                        <mo>(</mo>
-                        <mi>n</mi>
-                        <mo>)</mo>
-                    </mrow></math> is usually called the <b>successor function</b>. Its injectivity
-                    means that no two distinct natural numbers have the same successor. You can read
-                    more about the successor function
+                    Its injectivity means that no two distinct natural numbers have the same successor.
+                    You can read more about the successor function
                     <a href="https://en.wikipedia.org/wiki/Successor_function">here</a>.
                 </p>
             </section>
@@ -509,7 +877,7 @@
                     <mtext>...</mtext>
                 </mrow></math></div>
                 As you see, every natural number is both an element and a subset of
-                its successor. We need to prove a part of this feature later.
+                its successor.
             </section>
 
             <section aria-labelledby="sec-construction">
@@ -527,14 +895,13 @@
                         <mi>n</mi>
                         <mo>}</mo>
                     </mrow></math>.
-                    Then, we define the set
+                    Then, we define
                     <math><mrow>
                         <mi>C</mi>
                         <mo>&subseteq;</mo>
                         <mi>I</mi>
-                        <mtext>(axiom of infinity)</mtext>
                     </mrow></math>
-                    for which
+                    (axiom of infinity) for which
                     <math><mrow>
                         <mn>0</mn>
                         <mo>=</mo>
@@ -559,20 +926,14 @@
                         <mi>C</mi>
                         <mo>=</mo>
                         <mi>I</mi>
-                        <mtext>(the inductive set)</mtext>
-                    </mrow></math>?" Well, not necessarily. The point is that
+                    </mrow></math> (the inductive set)?" Well, not necessarily. The point is that
                     <math><mrow>
                         <mi>I</mi>
-                        <mtext>(based on the axiom of infinity)</mtext>
                     </mrow></math>
-                    was not restricted to contain only these elements. And since
-                    <math><mrow>
-                        <mi>C</mi>
-                        <mo>&subseteq;</mo>
-                        <mi>I</mi>
-                    </mrow></math>, some unnecessary elements may leak into
-                    <math><mrow><mi>C</mi></mrow></math>. So, how do we make a set with only these
-                    elements? By definition,
+                    (based on the axiom of infinity) was not restricted to contain only these elements.
+                    And the definition of an inductive subset doesn't <i>forbid</i> extra elements
+                    (And <math><mrow><mi>I</mi></mrow></math> itself is an inductive subset).
+                    So, how do we make a set with only these elements? By definition,
                     <math><mrow>
                         <mi>C</mi>
                         <mo>&subseteq;</mo>
@@ -587,8 +948,7 @@
                     </mrow></math>.
                     Thus, we can construct the set
                     <math><mrow>
-                        <mi>C</mi>
-                        <mo>&prime;</mo>
+                        <mi mathvariant="script">F</mi>
                         <mo>=</mo>
                         <mo>{</mo>
                         <mi>C</mi>
@@ -598,7 +958,21 @@
                         <mi>I</mi>
                         <mo>)</mo>
                         <mo>:</mo>
-                        <mtext>rules of inductive subset</mtext>
+                        <mi>&emptyset;</mi>
+                        <mo>&isin;</mo>
+                        <mi>C</mi>
+                        <mo>&and;</mo>
+                        <mo>(</mo>
+                        <mo>&forall;</mo>
+                        <mi>n</mi>
+                        <mo>&isin;</mo>
+                        <mi>C</mi>
+                        <mo>;</mo>
+                        <mi>n</mi>
+                        <mo>&prime;</mo>
+                        <mo>&isin;</mo>
+                        <mi>C</mi>
+                        <mo>)</mo>
                         <mo>}</mo>
                     </mrow></math>.
                     Every inductive subset of <math><mrow><mi>I</mi></mrow></math>
@@ -610,10 +984,9 @@
                         <mo>)</mo>
                     </mrow></math>
                     its power set. It means that we can pick some stuff
-                    from it using axiom scheme of specification. Therefore,
+                    from it using, the axiom schema of specification. Therefore,
                     <math><mrow>
-                        <mi>C</mi>
-                        <mo>&prime;</mo>
+                        <mi mathvariant="script">F</mi>
                     </mrow></math> exists as a set.
                     Since the axiom of infinity guarantees the existence of an inductive set,
                     we are sure that
@@ -638,31 +1011,32 @@
                         <mo>&rArr;</mo>
                         <mi>I</mi>
                         <mo>&isin;</mo>
-                        <mi>C</mi>
-                        <mo>&prime;</mo>
-                    </mrow></math> which makes
-                    <math><mrow><mi>C</mi><mo>&prime;</mo></mrow></math>
-                    non empty. Now,
+                        <mi mathvariant="script">F</mi>
+                    </mrow></math>, which makes
+                    <math><mrow><mi mathvariant="script">F</mi></mrow></math>
+                    non-empty. Now,
                     <math><mrow>
-                        <mi>C</mi>
-                        <mo>&prime;</mo>
-                    </mrow></math> is the family of all the sets with our desired elements.
+                        <mi mathvariant="script">F</mi>
+                    </mrow></math> is the family of all inductive subsets of <math><mrow><mi>I</mi></mrow></math>.
                     Finally,
                     <math><mrow>
                         <mi>&naturals;</mi>
                         <mo>=</mo>
                         <mo>&Intersection;</mo>
-                        <mi>C</mi>
-                        <mo>&prime;</mo>
+                        <mi mathvariant="script">F</mi>
                     </mrow></math>.<br>
 
-                    <i>Since every member of
-                    <math><mrow>
-                        <mi>C</mi>
-                        <mo>&prime;</mo>
-                    </mrow></math> is a subset of <math><mrow><mi>I</mi></mrow></math>,
-                    we can use the axiom schema of specification to construct their
-                    intersection as a subset of <math><mrow><mi>I</mi></mrow></math>.</i>
+                    <i>
+                        Since every member of
+                        <math><mrow>
+                            <mi mathvariant="script">F</mi>
+                        </mrow></math> is a subset of <math><mrow><mi>I</mi></mrow></math>,
+                        we can use the axiom schema of specification to construct their
+                        intersection as a subset of <math><mrow><mi>I</mi></mrow></math>.
+                        <sup>
+                            <a id="note-ref-4" href="#note-4">4</a>
+                        </sup>
+                    </i>
                 </p>
 
                 <p>
@@ -672,11 +1046,6 @@
                     The reason is that taking the intersection of a family of sets allows us to
                     retain precisely the elements shared by all the sets while excluding the others.
                     In this way, we obtain the smallest set satisfying the desired properties.
-                    <i>
-                        There may be larger inductive sets, but they are not necessarily the smallest
-                        ones satisfying our requirements. This is precisely why we construct the
-                        smallest inductive set.
-                    </i>
                 </p>
                 Now, we need to verify that our construction satisfies the Peano axioms.
             </section>
@@ -686,7 +1055,8 @@
                 <ol>
                     <li><p>
                         Based on the rules of the <b>inductive subset</b>, 0 is in
-                        the inductive subsets. And because of the intersection, is in &naturals;.
+                        the inductive subsets. And because of the intersection, it is in &naturals;
+                        (&naturals; is non-empty).
                     </p></li>
                     <li>
                         <div class="math-container">
@@ -696,37 +1066,46 @@
                                 <mo>&isin;</mo>
                                 <mi>&naturals;</mi>
                                 <mo>;</mo>
-                                <mo>[</mo>
                                 <mi>n</mi>
                                 <mo>&isin;</mo>
                                 <mo>&Intersection;</mo>
-                                <mi>C</mi>
-                                <mo>&prime;</mo>
+                                <mi mathvariant="script">F</mi>
                                 <mo>&rArr;</mo>
                                 <mo>&forall;</mo>
                                 <mi>C</mi>
                                 <mo>&isin;</mo>
-                                <mi>C</mi>
-                                <mo>&prime;</mo>
+                                <mi mathvariant="script">F</mi>
                                 <mo>;</mo>
+                                <mi>n</mi>
+                                <mo>&isin;</mo>
+                                <mi>C</mi>
+                                <mo>&and;</mo>
                                 <mo>(</mo>
                                 <mi>n</mi>
                                 <mo>&isin;</mo>
                                 <mi>C</mi>
-                                <mo>&Implies;</mo>
+                                <mo>&rArr;</mo>
                                 <mi>n</mi>
                                 <mo>&prime;</mo>
                                 <mo>&isin;</mo>
                                 <mi>C</mi>
                                 <mo>)</mo>
                                 <mo>&Implies;</mo>
+                                <mo>&forall;</mo>
+                                <mi>C</mi>
+                                <mo>&isin;</mo>
+                                <mi mathvariant="script">F</mi>
+                                <mo>;</mo>
+                                <mi>n</mi>
+                                <mo>&prime;</mo>
+                                <mo>&isin;</mo>
+                                <mi>C</mi>
+                                <mo>&Implies;</mo>
                                 <mi>n</mi>
                                 <mo>&prime;</mo>
                                 <mo>&isin;</mo>
                                 <mo>&Intersection;</mo>
-                                <mi>C</mi>
-                                <mo>&prime;</mo>
-                                <mo>]</mo>
+                                <mi mathvariant="script">F</mi>
                                 <mo>&Implies;</mo>
                                 <mi>n</mi>
                                 <mo>&prime;</mo>
@@ -739,8 +1118,8 @@
                         <p>
                             We need to prove that 0 is not the successor of any natural number.
                             Let's assume for the sake of contradiction that there is a natural
-                            number <math><mrow><mi>n</mi></mrow></math>
-                            which 0 is the successor of. Therefore,
+                            number <math><mrow><mi>n</mi></mrow></math> whose
+                            successor is <math><mrow><mn>0</mn></mrow></math>. Therefore,
                             <math><mrow>
                                 <mi>n</mi>
                                 <mo>&cup;</mo>
@@ -750,7 +1129,7 @@
                                 <mo>=</mo>
                                 <mn>0</mn>
                             </mrow></math>.
-                            But, notice that
+                            Notice, however, that
                             <math><mrow>
                                 <mi>n</mi>
                                 <mo>&isin;</mo>
@@ -765,8 +1144,15 @@
                                 <mo>{</mo>
                                 <mi>n</mi>
                                 <mo>}</mo>
-                            </mrow></math> which means that it is nonempty and contradicting the
-                            fact that
+                            </mrow></math> which means
+                            <math><mrow>
+                                <mi>n</mi>
+                                <mo>&cup;</mo>
+                                <mo>{</mo>
+                                <mi>n</mi>
+                                <mo>}</mo>
+                            </mrow></math>
+                            is non-empty, contradicting
                             <math><mrow>
                                 <mi>n</mi>
                                 <mo>&cup;</mo>
@@ -782,37 +1168,40 @@
                     </li>
                     <li>
                         <p>
-                            Suppose that
-                        </p>
-                            <div class="math-container"><math display="block"><mrow>
+                            Suppose there is a set
+                            <math><mrow>
                                 <mi>M</mi>
                                 <mo>&subseteq;</mo>
                                 <mi>&naturals;</mi>
-                                <mo>&and;</mo>
+                            </mrow></math> with
+                            <math><mrow>
                                 <mn>0</mn>
                                 <mo>&isin;</mo>
                                 <mi>M</mi>
-                                <mo>&and;</mo>
+                            </mrow></math> and
+                            <math><mrow>
                                 <mo>&forall;</mo>
                                 <mi>n</mi>
                                 <mo>&isin;</mo>
                                 <mi>M</mi>
-                                <mo>:</mo>
+                                <mo>;</mo>
                                 <mi>n</mi>
-                                <mo>&prime;</mo>
                                 <mo>&isin;</mo>
                                 <mi>M</mi>
-                            </mrow></math></div>
-                        <p>
-                            As you see, our subset has all the characteristics of an inductive subset.
-                            So, <math><mrow><mi>M</mi></mrow></math> is an inductive subset of
-                            <math><mrow><mi>I</mi></mrow></math>. Therefore,
+                            </mrow></math>. Since
+                            <math><mrow>
+                                <mi>&naturals;</mi>
+                                <mo>&subseteq;</mo>
+                                <mi>I</mi>
+                            </mrow></math> then
+                            <math><mrow><mi>M</mi></mrow></math> is also
+                            a subset of <math><mrow><mi>I</mi></mrow></math>. It also has all the
+                            characteristics of an inductive subset. Therefore,
                         </p>
                         <div class="math-container"><math display="block"><mrow>
                             <mi>M</mi>
                             <mo>&isin;</mo>
-                            <mi>C</mi>
-                            <mo>&prime;</mo>
+                            <mi mathvariant="script">F</mi>
                             <mo>&Implies;</mo>
                             <mi>&naturals;</mi>
                             <mo>&subseteq;</mo>
@@ -854,9 +1243,6 @@
                             <mo>=</mo>
                             <mi>&naturals;</mi>
                         </mrow></math></div>
-                        <p>
-                            We are going to use the induction principle.
-                        </p>
                         <ol>
                             <li>
                                 <p>
@@ -866,28 +1252,28 @@
                                         <mn>0</mn>
                                         <mo>=</mo>
                                         <mi>&emptyset;</mi>
-                                    </mrow></math>, it has no elements and the condition evaluates
-                                    to true. Thus, it's already in
+                                    </mrow></math>, it has no elements and the condition vacuously
+                                    evaluates to true. Thus, it's already in
                                     <math><mrow><mi>A</mi></mrow></math>.
                                 </p>
                             </li>
                             <li>
                                 <p>
-                                    Now, we need to prove that if the induction principle holds for
+                                    Now, we need to prove that if the induction hypothesis holds for
                                     <math><mrow>
                                         <mi>n</mi>
                                     </mrow></math>, then it must also hold for
                                     <math><mrow>
                                         <mi>n</mi>
                                         <mo>&prime;</mo>
-                                    </mrow></math>
+                                    </mrow></math>.
                                 </p>
                                 Let
                                 <math><mrow>
                                     <mi>n</mi>
                                     <mo>&isin;</mo>
                                     <mi>A</mi>
-                                </mrow></math> and take any
+                                </mrow></math> and take any arbitrary but fixed
                                 <math><mrow>
                                     <mi>m</mi>
                                     <mo>&isin;</mo>
@@ -903,13 +1289,12 @@
                                     <mo>{</mo>
                                     <mi>n</mi>
                                     <mo>}</mo>
-                                    <mo>&rArr;</mo>
-                                    <mo>&forall;</mo>
+                                    <mo>&and;</mo>
                                     <mi>m</mi>
                                     <mo>&isin;</mo>
                                     <mi>n</mi>
                                     <mo>&prime;</mo>
-                                    <mo>;</mo>
+                                    <mo>&rArr;</mo>
                                     <mi>m</mi>
                                     <mo>&isin;</mo>
                                     <mi>n</mi>
@@ -922,17 +1307,9 @@
                                     <mo>&isin;</mo>
                                     <mi>n</mi>
                                     <mo>&or;</mo>
-                                    <mo>(</mo>
-                                    <mi>m</mi>
-                                    <mo>&isin;</mo>
-                                    <mo>{</mo>
-                                    <mi>n</mi>
-                                    <mo>}</mo>
-                                    <mo>&rArr;</mo>
                                     <mi>m</mi>
                                     <mo>=</mo>
                                     <mi>n</mi>
-                                    <mo>)</mo>
                                 </mrow></math></div>
                                 <p>
                                     If
@@ -957,7 +1334,7 @@
                                         <mo>&subseteq;</mo>
                                         <mi>n</mi>
                                         <mo>(</mo>
-                                        <mtext>by definition</mtext>
+                                        <mtext>by the induction hypothesis</mtext>
                                         <mo>)</mo>
                                     </mrow></math>
                                     and
@@ -971,14 +1348,42 @@
                                         <mo>&subseteq;</mo>
                                         <mi>n</mi>
                                         <mo>&prime;</mo>
-                                    </mrow></math>. Which in both cases means that
+                                    </mrow></math>.<br>
+                                    Since
                                     <math><mrow>
                                         <mi>m</mi>
                                         <mo>&subseteq;</mo>
                                         <mi>n</mi>
                                         <mo>&prime;</mo>
-                                    </mrow></math>.
-                                    So, we satisfied the principle of induction. Thus,
+                                    </mrow></math> in both cases, we have shown that every element of
+                                    <math><mrow><mi>n</mi><mo>&prime;</mo></mrow></math> is also a subset of
+                                    <math><mrow><mi>n</mi><mo>&prime;</mo></mrow></math>. Therefore,
+                                    <math><mrow>
+                                        <mi>n</mi><mo>&prime;</mo>
+                                        <mo>&isin;</mo>
+                                        <mi>A</mi>
+                                    </mrow></math>. Hence, we have established that
+                                    <math><mrow>
+                                        <mi>n</mi>
+                                        <mo>&isin;</mo>
+                                        <mi>A</mi>
+                                        <mo>&Implies;</mo>
+                                        <mi>n</mi><mo>&prime;</mo>
+                                        <mo>&isin;</mo>
+                                        <mi>A</mi>
+                                    </mrow></math>. Since
+                                    <math><mrow>
+                                        <mn>0</mn>
+                                        <mo>&isin;</mo>
+                                        <mi>A</mi>
+                                    </mrow></math> and <math><mrow><mi>A</mi></mrow></math> is closed
+                                    under the successor function, the principle of induction gives
+                                    <math><mrow>
+                                        <mi>A</mi>
+                                        <mo>=</mo>
+                                        <mi>&naturals;</mi>
+                                    </mrow></math>. Consequently, by the definition of
+                                    <math><mrow><mi>A</mi></mrow></math>,
                                 </p>
                                 <div class="math-container"><math display="block"><mrow>
                                     <mi>A</mi>
@@ -1028,30 +1433,25 @@
                             <mo>{</mo>
                             <mi>n</mi>
                             <mo>}</mo>
-                        </mrow></math></div><br>
+                        </mrow></math></div>
                         Suppose
                         <math><mrow>
                             <mi>m</mi>
                             <mo>&NotEqual;</mo>
                             <mi>n</mi>
                         </mrow></math>
-                        for the sake of contradiction:
-                        <div class="math-container"><math display="block"><mrow>
+                        for the sake of contradiction.
+                        We will show that
+                        <math><mrow>
                             <mi>m</mi>
-                            <mo>&NotEqual;</mo>
+                            <mo>&isin;</mo>
                             <mi>n</mi>
-                            <mo>&rArr;</mo>
-                            <mo>{</mo>
+                        </mrow></math>; the argument that
+                        <math><mrow>
+                            <mi>n</mi>
+                            <mo>&isin;</mo>
                             <mi>m</mi>
-                            <mo>}</mo>
-                            <mo>&NotEqual;</mo>
-                            <mo>{</mo>
-                            <mi>n</mi>
-                            <mo>}</mo>
-                        </mrow></math></div>
-                        We will prove for
-                        <math><mrow><mi>m</mi></mrow></math>; the argument for
-                        <math><mrow><mi>n</mi></mrow></math> is symmetric:
+                        </mrow></math> is symmetric:
                         <div class="math-container"><math display="block"><mrow>
                             <mi>m</mi>
                             <mo>&prime;</mo>
@@ -1061,19 +1461,21 @@
                             <mo>&rArr;</mo>
                             <mi>m</mi>
                             <mo>&isin;</mo>
-                            <mo>(</mo>
                             <mi>m</mi>
-                            <mo>&cup;</mo>
-                            <mo>{</mo>
+                            <mo>&prime;</mo>
+                            <mo>&rArr;</mo>
                             <mi>m</mi>
-                            <mo>}</mo>
-                            <mo>=</mo>
+                            <mo>&isin;</mo>
+                            <mi>n</mi>
+                            <mo>&prime;</mo>
+                            <mo>&rArr;</mo>
+                            <mi>m</mi>
+                            <mo>&isin;</mo>
                             <mi>n</mi>
                             <mo>&cup;</mo>
                             <mo>{</mo>
                             <mi>n</mi>
                             <mo>}</mo>
-                            <mo>)</mo>
                             <mo>&rArr;</mo>
                             <mi>m</mi>
                             <mo>&isin;</mo>
@@ -1085,7 +1487,7 @@
                             <mi>n</mi>
                             <mo>}</mo>
                         </mrow></math></div>
-                        But, we already know that
+                        But we already know that
                         <math><mrow>
                             <mi>m</mi>
                             <mo>&NotEqual;</mo>
@@ -1102,7 +1504,7 @@
                             <mo>&isin;</mo>
                             <mi>n</mi>
                         </mrow></math>. Doing this for
-                        <math><mrow><mi>n</mi></mrow></math> too, would show that
+                        <math><mrow><mi>n</mi></mrow></math> too would show that
                         <math><mrow>
                             <mi>m</mi>
                             <mo>&isin;</mo>
@@ -1111,7 +1513,7 @@
                             <mi>n</mi>
                             <mo>&isin;</mo>
                             <mi>m</mi>
-                        </mrow></math>. But, we just proved that a predecessor is a subset of
+                        </mrow></math>. But we just proved that a predecessor is a subset of
                         its successor. So,
                         <math><mrow>
                             <mi>m</mi>
@@ -1128,7 +1530,7 @@
                         </mrow></math>. <b>Contradiction</b>.
                         <p>
                             So, we proved that two natural numbers cannot have the same
-                            successor, unless they are the same number.
+                            successor unless they are the same number.
                         </p>
                     </li>
                 </ol>
@@ -1156,13 +1558,12 @@
                     <li id="note-1">
                         Apparently, there are some strange people who start counting from 1.
                         What surprising things one would see in life XD<br />
-                        Aside from joking some older authors start from 1.
+                        Aside from joking, some older authors start from 1.
                         <a href="#ref-aitken-peano-axioms">[8, p. 5]</a>
                         Peano himself also originally used 1
-                        instead of 0 as the first natural number
-                        <a href="#ref-nova-methodo">[6]</a>
+                        instead of 0 as the first natural number<a href="#ref-nova-methodo">[6]</a>
                         , while he later
-                        switched to 0.<a href="#ref-formulario-mathematico">[7]</a>
+                        switched to 0. <a href="#ref-formulario-mathematico">[7]</a>
                         <a href="#note-ref-1" aria-label="Back to text">&hookleftarrow;</a>
                     </li>
                     <li id="note-2">
@@ -1173,11 +1574,62 @@
                             <mo>}</mo>
                         </mrow></math>
                         can be constructed from the power set of
-                        <math><mrow><mi>n</mi></mrow></math>, or by using the axiom of
-                        pairing, and make the pair of
+                        <math><mrow><mi>n</mi></mrow></math> and the axiom schema of specification,
+                        or by using the axiom of
+                        pairing, to make the pair of
                         <math><mrow><mi>n</mi></mrow></math>
                         and <math><mrow><mi>n</mi></mrow></math>.
                         <a href="#note-ref-2" aria-label="Back to text">&hookleftarrow;</a>
+                    </li>
+                    <li id="note-3">
+                        The ordered pair can also be constructed as
+                        <math><mrow>
+                            <mo>{</mo>
+                            <mi>x</mi>
+                            <mo>&isin;</mo>
+                            <mi>P</mi>
+                            <mo>(</mo>
+                            <mi>A</mi>
+                            <mo>&cup;</mo>
+                            <mi>B</mi>
+                            <mo>)</mo>
+                            <mo>:</mo>
+                            <mi>x</mi>
+                            <mo>=</mo>
+                            <mo>{</mo>
+                            <mi>a</mi>
+                            <mo>}</mo>
+                            <mo>&or;</mo>
+                            <mi>x</mi>
+                            <mo>=</mo>
+                            <mo>{</mo>
+                            <mi>a</mi>
+                            <mo>,</mo>
+                            <mi>b</mi>
+                            <mo>}</mo>
+                            <mo>}</mo>
+                        </mrow></math>
+                    </li>
+                    <li id="note-4">
+                        <math><mrow>
+                            <mi>&naturals;</mi>
+                            <mo>=</mo>
+                            <mo>{</mo>
+                            <mi>x</mi>
+                            <mo>&isin;</mo>
+                            <mi>I</mi>
+                            <mo>:</mo>
+                            <mo>&forall;</mo>
+                            <mo>C</mo>
+                            <mo>&isin;</mo>
+                            <mi mathvariant="script">F</mi>
+                            <mo>;</mo>
+                            <mi>x</mi>
+                            <mo>&isin;</mo>
+                            <mi>C</mi>
+                            <mo>}</mo>
+                        </mrow></math>
+                        <a href="#note-ref-4" aria-label="Back to text">&hookleftarrow;</a>
                     </li>
                 </ol>
             </section>
@@ -1189,8 +1641,8 @@
                         Schröder, Bernd S. W. (2010).
                         <cite>
                             Fundamentals of Mathematics:
-                            An Introduction to Proofs, Logic, Sets, and Numbers
-                        </cite>. 1st ed. Wiley.
+                            An Introduction to Proofs, Logic, Sets, and Numbers.
+                        </cite> 1st ed. Wiley.
                     </li>
                     <li id="ref-bagaria-set-theory">
                         J. Bagaria,
@@ -1216,7 +1668,7 @@
                     </li>
                     <li id="ref-stanford-zf-set-theory">
                         J. Bagaria,
-                        <cite>Set Theory</cite>, <i>Zermelo-Fraenkel (ZF) axioms</i>
+                        <cite>Set Theory</cite>, <i>Zermelo-Fraenkel (ZF) axioms</i>,
                         <em>The Stanford Encyclopedia of Philosophy</em>,
                         Spring 2023 Edition, E. N. Zalta and U. Nodelman, Eds.
                         [Online]. Available:
@@ -1227,16 +1679,16 @@
                         </a>
                     </li>
                     <li id="ref-modern-set-theory">
-                        Roitman, J (1990). <cite>Introduction to Modern Set Theory</cite>.
+                        Roitman, J. (1990). <cite>Introduction to Modern Set Theory</cite>.
                         New York: Wiley.
                     </li>
                     <li id="ref-nova-methodo">
-                        Peano, G (1889)
+                        Peano, G. (1889).
                         <cite>Arithmetices principia: nova methodo exposita</cite>.
                         Turin: Fratres Bocca.
                     </li>
                     <li id="ref-formulario-mathematico">
-                        Peano, G (1908)
+                        Peano, G. (1908).
                         <cite>Formulario Mathematico</cite>.
                         5th ed. Turin: Fratelli Bocca.
                     </li>
@@ -1252,7 +1704,7 @@
                         </a>
                     </li>
                     <li id="ref-von-ordinals">
-                        von Neumann, J (1923)
+                        von Neumann, J. (1923).
                         <cite>Zur Einführung der transfiniten Zahlen</cite>.
                         [ARCHIVED]. Available:
                         <a href="https://web.archive.org/web/20141218090535/http://acta.fyx.hu/acta/showCustomerArticle.action?id=4981&dataObjectType=article&returnAction=showCustomerVolume&sessionDataSetId=39716d660ae98d02&style="
